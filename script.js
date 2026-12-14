@@ -222,7 +222,33 @@ const translations = {
         projects_title: "04. Proyectos Seleccionados",
         project_agro_app_badge: "App Móvil PWA · 2 Empresas",
         project_agro_app_desc: "Aplicación móvil (PWA) offline-first implementada para dos empresas contratistas de cosecha agropecuaria. Control operativo de kilogramos recolectados por lote y seguimiento detallado de camiones y bolsones.",
+        project_agro_feat1: "Monitor de rindes en vivo (kg/ha, qq/ha) y exportación a CSV.",
+        project_agro_feat2: "Control operativo por tolvas, viajes de camión y bolsones.",
+        project_agro_feat3: "App de cabina offline-first con acceso rápido por PIN.",
+        project_agro_view_gallery: "Ver capturas en grande",
         project_private_prod: "En producción · Repositorio privado",
+        agro_slide_1: "Panel Administrador — Total cosechado, rindes y exportación CSV",
+        agro_slide_2: "Monitoreo en vivo — Control por tolvas, camiones y bolsones",
+        agro_slide_3: "Inicio de sesión — Selección de tolvas y perfil administrador",
+        agro_slide_4: "Acceso rápido — Ingreso con PIN numérico para operarios",
+        agro_slide_5: "App de cabina — Selección de lote, camión o bolsón y patentes",
+        agro_slide_6: "Carga táctil — Registro ágil de kilogramos descargados en tolva",
+        agro_alt_1: "AgroRinde — Panel Administrador con total cosechado, rindes y exportación CSV",
+        agro_alt_2: "AgroRinde — Monitoreo en vivo de tolvas, camiones, bolsones y descargas",
+        agro_alt_3: "AgroRinde — Selección de perfil de tractoristas y panel de administración",
+        agro_alt_4: "AgroRinde — Acceso rápido con PIN numérico de 4 dígitos para operarios",
+        agro_alt_5: "AgroRinde — App de cabina con lote activo, descarga a camión o bolsón y patentes",
+        agro_alt_6: "AgroRinde — Teclado táctil para carga rápida de kilogramos descargados",
+        carousel_region_aria: "Capturas de la aplicación AgroRinde",
+        carousel_track_aria: "Galería de pantallas",
+        carousel_prev_aria: "Captura anterior",
+        carousel_next_aria: "Captura siguiente",
+        carousel_markers_aria: "Elegir captura",
+        carousel_of: "de",
+        carousel_slide_status: "Captura",
+        carousel_goto_slide: "Ir a captura",
+        carousel_zoom_aria: "Ampliar captura",
+        lightbox_close_aria: "Cerrar vista ampliada",
         project_agro_web_title: "AgroServicios — Contratista Rural",
         project_agro_web_desc: "Landing page corporativa responsiva para contratista agropecuario con catálogo de servicios (cosecha de precisión, siembra inteligente y corte capilar), galería interactiva, modo claro/oscuro y contacto directo.",
         project1_desc: "Tienda online (e-commerce) para la venta de productos de limpieza y estética vehicular. Incluye catálogo organizado por categorías, carrito de compras interactivo, registro e inicio de sesión de usuarios, historial de pedidos y panel de administración.",
@@ -306,7 +332,33 @@ const translations = {
         projects_title: "04. Selected Projects",
         project_agro_app_badge: "Mobile PWA · 2 Client Companies",
         project_agro_app_desc: "Offline-first mobile application (PWA) developed and deployed for two agricultural harvesting contractors. Operational tracking of harvested kilograms per field lot and detailed logistics monitoring of trucks and grain bags.",
+        project_agro_feat1: "Live yield monitor (kg/ha, qq/ha) and CSV report export.",
+        project_agro_feat2: "Operational tracking across grain carts, trucks, and grain bags.",
+        project_agro_feat3: "Offline-first cabin app with quick 4-digit PIN access.",
+        project_agro_view_gallery: "View full screenshots",
         project_private_prod: "In production · Private repository",
+        agro_slide_1: "Admin Dashboard — Total harvested, yield metrics, and CSV export",
+        agro_slide_2: "Live Monitoring — Real-time grain carts, trucks, and grain bags",
+        agro_slide_3: "Profile Selection — Operator grain carts and admin login",
+        agro_slide_4: "Quick PIN Access — 4-digit numeric keypad for operators",
+        agro_slide_5: "Cabin App — Active field lot, destination type, and truck plates",
+        agro_slide_6: "Touch Keypad — Fast entry of unloaded grain kilograms",
+        agro_alt_1: "AgroRinde — Admin Dashboard showing harvested totals, yield metrics, and CSV export",
+        agro_alt_2: "AgroRinde — Live monitoring of grain carts, trucks, grain bags, and unloads",
+        agro_alt_3: "AgroRinde — Operator grain cart profile selector and admin login",
+        agro_alt_4: "AgroRinde — Quick 4-digit numeric PIN login for operators",
+        agro_alt_5: "AgroRinde — Cabin app with active field lot, truck/bag destination, and plates",
+        agro_alt_6: "AgroRinde — Touch keypad for quick unloaded kilogram entry",
+        carousel_region_aria: "AgroRinde application screenshots",
+        carousel_track_aria: "Screen gallery",
+        carousel_prev_aria: "Previous screenshot",
+        carousel_next_aria: "Next screenshot",
+        carousel_markers_aria: "Choose a screenshot",
+        carousel_of: "of",
+        carousel_slide_status: "Screenshot",
+        carousel_goto_slide: "Go to screenshot",
+        carousel_zoom_aria: "Enlarge screenshot",
+        lightbox_close_aria: "Close enlarged view",
         project_agro_web_title: "AgroServicios — Agricultural Contractor",
         project_agro_web_desc: "Responsive corporate landing page for an agricultural contractor featuring a service catalog (precision harvesting, smart planting, and mechanical weed control), interactive gallery, light/dark mode, and direct contact.",
         project1_desc: "E-commerce web application for automotive cleaning and detailing products. Features a categorized product catalog, interactive shopping cart, user registration and login, order history, and an admin management panel.",
@@ -379,6 +431,7 @@ function syncMenuAria(isOpen) {
 
 let syncVisibleFormErrors = null;
 let syncChannelUI = null;
+let syncCarouselLanguage = null;
 
 function updateLanguage(lang) {
     const t = translations[lang];
@@ -446,6 +499,10 @@ function updateLanguage(lang) {
 
     if (syncChannelUI) {
         syncChannelUI();
+    }
+
+    if (syncCarouselLanguage) {
+        syncCarouselLanguage();
     }
 
     syncMotionButtonLabel();
@@ -605,6 +662,267 @@ if ('IntersectionObserver' in window && !reducedMotionQuery.matches && revealEle
     }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
 
     revealElements.forEach((el) => revealObserver.observe(el));
+}
+
+// --- AgroRinde Screenshot Carousel & Lightbox ---
+const agroCarousel = document.getElementById('agrorinde-carousel');
+if (agroCarousel) {
+    const track = agroCarousel.querySelector('.carousel-track');
+    const slides = Array.from(agroCarousel.querySelectorAll('.carousel-slide'));
+    const prevBtn = agroCarousel.querySelector('[data-direction="previous"]');
+    const nextBtn = agroCarousel.querySelector('[data-direction="next"]');
+    const captionEl = document.getElementById('agrorinde-caption');
+    const counterEl = document.getElementById('agrorinde-counter');
+    const statusEl = document.getElementById('agrorinde-status');
+    const markersNav = document.getElementById('agrorinde-markers');
+    const openGalleryBtn = document.getElementById('open-agrorinde-gallery');
+
+    const lightbox = document.getElementById('agrorinde-lightbox');
+    const lightboxImg = document.getElementById('lightbox-img');
+    const lightboxCaption = document.getElementById('lightbox-caption');
+    const lightboxCounter = document.getElementById('lightbox-counter');
+    const lightboxPrev = document.getElementById('lightbox-prev');
+    const lightboxNext = document.getElementById('lightbox-next');
+    const lightboxClose = document.getElementById('lightbox-close');
+
+    let currentSlide = 0;
+    let settledSlide = 0;
+    let pendingTarget = null;
+    let scrollRaf = null;
+    let settleTimer = null;
+    let lightboxIndex = 0;
+    const markerButtons = [];
+
+    function getNearestSlideIndex() {
+        if (!track || slides.length === 0) return 0;
+        const trackCenter = track.scrollLeft + track.clientWidth / 2;
+        let bestIdx = 0;
+        let bestDist = Infinity;
+        slides.forEach((slide, idx) => {
+            const slideCenter = slide.offsetLeft + slide.offsetWidth / 2;
+            const dist = Math.abs(trackCenter - slideCenter);
+            if (dist < bestDist) {
+                bestDist = dist;
+                bestIdx = idx;
+            }
+        });
+        return bestIdx;
+    }
+
+    function updateSlideUI(idx) {
+        currentSlide = idx;
+        const t = translations[currentLang];
+        const captionKey = `agro_slide_${idx + 1}`;
+        if (captionEl && t[captionKey]) {
+            captionEl.textContent = t[captionKey];
+        }
+        if (counterEl) {
+            counterEl.textContent = `${idx + 1} / ${slides.length}`;
+        }
+        markerButtons.forEach((btn, i) => {
+            if (i === idx) {
+                btn.setAttribute('aria-current', 'true');
+            } else {
+                btn.removeAttribute('aria-current');
+            }
+        });
+    }
+
+    function announceSettledSlide(idx) {
+        if (idx === settledSlide) return;
+        settledSlide = idx;
+        if (!statusEl) return;
+        const t = translations[currentLang];
+        const caption = t[`agro_slide_${idx + 1}`] || '';
+        statusEl.textContent = `${t.carousel_slide_status} ${idx + 1} ${t.carousel_of} ${slides.length}: ${caption}`;
+    }
+
+    function scrollToSlide(targetIdx) {
+        if (!track || !slides[targetIdx]) return;
+        pendingTarget = targetIdx;
+        updateSlideUI(targetIdx);
+        const slide = slides[targetIdx];
+        const targetLeft = slide.offsetLeft - (track.clientWidth - slide.offsetWidth) / 2;
+        track.scrollTo({
+            left: Math.max(0, targetLeft),
+            behavior: reducedMotionQuery.matches ? 'auto' : 'smooth'
+        });
+    }
+
+    function handleSettle() {
+        const nearest = getNearestSlideIndex();
+        pendingTarget = null;
+        updateSlideUI(nearest);
+        announceSettledSlide(nearest);
+    }
+
+    function renderMarkers() {
+        if (!markersNav) return;
+        markersNav.textContent = '';
+        markerButtons.length = 0;
+        const t = translations[currentLang];
+        slides.forEach((_, idx) => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.setAttribute('aria-label', `${t.carousel_goto_slide} ${idx + 1}: ${t[`agro_slide_${idx + 1}`]}`);
+            if (idx === currentSlide) {
+                btn.setAttribute('aria-current', 'true');
+            }
+            btn.addEventListener('click', () => scrollToSlide(idx));
+            markersNav.appendChild(btn);
+            markerButtons.push(btn);
+        });
+    }
+
+    function syncLightboxContent(idx) {
+        if (!lightbox || !lightboxImg) return;
+        lightboxIndex = (idx + slides.length) % slides.length;
+        const t = translations[currentLang];
+        const sourceImg = slides[lightboxIndex].querySelector('img');
+        if (sourceImg) {
+            lightboxImg.src = sourceImg.getAttribute('src');
+            lightboxImg.alt = t[`agro_alt_${lightboxIndex + 1}`] || sourceImg.alt;
+        }
+        if (lightboxCaption) {
+            lightboxCaption.textContent = t[`agro_slide_${lightboxIndex + 1}`] || '';
+        }
+        if (lightboxCounter) {
+            lightboxCounter.textContent = `${lightboxIndex + 1} / ${slides.length}`;
+        }
+    }
+
+    function openLightbox(idx) {
+        if (!lightbox || typeof lightbox.showModal !== 'function') return;
+        syncLightboxContent(idx);
+        lightbox.showModal();
+        if (lightboxClose) lightboxClose.focus();
+    }
+
+    syncCarouselLanguage = function () {
+        const t = translations[currentLang];
+        agroCarousel.setAttribute('aria-label', t.carousel_region_aria);
+        if (track) track.setAttribute('aria-label', t.carousel_track_aria);
+        if (prevBtn) prevBtn.setAttribute('aria-label', t.carousel_prev_aria);
+        if (nextBtn) nextBtn.setAttribute('aria-label', t.carousel_next_aria);
+        if (markersNav) markersNav.setAttribute('aria-label', t.carousel_markers_aria);
+
+        slides.forEach((slide, idx) => {
+            slide.setAttribute('aria-label', `${idx + 1} ${t.carousel_of} ${slides.length}`);
+            const img = slide.querySelector('img');
+            const zoomBtn = slide.querySelector('.carousel-zoom-btn');
+            if (img && t[`agro_alt_${idx + 1}`]) {
+                img.alt = t[`agro_alt_${idx + 1}`];
+            }
+            if (zoomBtn) {
+                zoomBtn.setAttribute('aria-label', `${t.carousel_zoom_aria} ${idx + 1}: ${t[`agro_slide_${idx + 1}`]}`);
+            }
+        });
+
+        markerButtons.forEach((btn, idx) => {
+            btn.setAttribute('aria-label', `${t.carousel_goto_slide} ${idx + 1}: ${t[`agro_slide_${idx + 1}`]}`);
+        });
+
+        if (lightboxPrev) lightboxPrev.setAttribute('aria-label', t.carousel_prev_aria);
+        if (lightboxNext) lightboxNext.setAttribute('aria-label', t.carousel_next_aria);
+        if (lightboxClose) lightboxClose.setAttribute('aria-label', t.lightbox_close_aria);
+
+        updateSlideUI(currentSlide);
+        if (lightbox && lightbox.open) {
+            syncLightboxContent(lightboxIndex);
+        }
+    };
+
+    renderMarkers();
+    syncCarouselLanguage();
+
+    if (prevBtn) {
+        prevBtn.addEventListener('click', () => {
+            const base = pendingTarget !== null ? pendingTarget : getNearestSlideIndex();
+            scrollToSlide((base - 1 + slides.length) % slides.length);
+        });
+    }
+
+    if (nextBtn) {
+        nextBtn.addEventListener('click', () => {
+            const base = pendingTarget !== null ? pendingTarget : getNearestSlideIndex();
+            scrollToSlide((base + 1) % slides.length);
+        });
+    }
+
+    if (track) {
+        const supportsScrollEnd = 'onscrollend' in window;
+        track.addEventListener('scroll', () => {
+            if (pendingTarget === null) {
+                if (scrollRaf === null) {
+                    scrollRaf = window.requestAnimationFrame(() => {
+                        scrollRaf = null;
+                        const nearest = getNearestSlideIndex();
+                        if (nearest !== currentSlide) {
+                            updateSlideUI(nearest);
+                        }
+                    });
+                }
+            }
+            if (!supportsScrollEnd) {
+                window.clearTimeout(settleTimer);
+                settleTimer = window.setTimeout(handleSettle, 160);
+            }
+        }, { passive: true });
+
+        if (supportsScrollEnd) {
+            track.addEventListener('scrollend', () => {
+                if (pendingTarget !== null && getNearestSlideIndex() !== pendingTarget) {
+                    return;
+                }
+                handleSettle();
+            });
+        }
+    }
+
+    agroCarousel.querySelectorAll('.carousel-zoom-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+            const idx = Number(btn.getAttribute('data-zoom-index')) || 0;
+            openLightbox(idx);
+        });
+    });
+
+    if (openGalleryBtn) {
+        openGalleryBtn.addEventListener('click', () => openLightbox(currentSlide));
+    }
+
+    if (lightbox) {
+        if (lightboxPrev) {
+            lightboxPrev.addEventListener('click', () => {
+                syncLightboxContent(lightboxIndex - 1);
+                scrollToSlide(lightboxIndex);
+            });
+        }
+        if (lightboxNext) {
+            lightboxNext.addEventListener('click', () => {
+                syncLightboxContent(lightboxIndex + 1);
+                scrollToSlide(lightboxIndex);
+            });
+        }
+        if (lightboxClose) {
+            lightboxClose.addEventListener('click', () => lightbox.close());
+        }
+        lightbox.addEventListener('click', (event) => {
+            if (event.target === lightbox) {
+                lightbox.close();
+            }
+        });
+        lightbox.addEventListener('keydown', (event) => {
+            if (event.key === 'ArrowLeft') {
+                event.preventDefault();
+                syncLightboxContent(lightboxIndex - 1);
+                scrollToSlide(lightboxIndex);
+            } else if (event.key === 'ArrowRight') {
+                event.preventDefault();
+                syncLightboxContent(lightboxIndex + 1);
+                scrollToSlide(lightboxIndex);
+            }
+        });
+    }
 }
 
 // --- Contact Channel Selector, Validation & Netlify Forms / WhatsApp ---

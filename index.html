@@ -202,12 +202,24 @@
                             <span>JavaScript</span>
                         </div>
                         <div class="skill-item">
-                            <img src="assets/icons/bootstrap-original.svg" alt="" aria-hidden="true" width="56" height="56" loading="lazy" decoding="async">
-                            <span>Bootstrap</span>
+                            <img src="assets/icons/typescript-original.svg" alt="" aria-hidden="true" width="56" height="56" loading="lazy" decoding="async">
+                            <span>TypeScript</span>
                         </div>
                         <div class="skill-item">
                             <img src="assets/icons/react-original.svg" alt="" aria-hidden="true" width="56" height="56" loading="lazy" decoding="async">
                             <span>React</span>
+                        </div>
+                        <div class="skill-item">
+                            <img src="assets/icons/astro-original.svg" alt="" aria-hidden="true" width="56" height="56" loading="lazy" decoding="async">
+                            <span>Astro</span>
+                        </div>
+                        <div class="skill-item">
+                            <img src="assets/icons/tailwindcss-original.svg" alt="" aria-hidden="true" width="56" height="56" loading="lazy" decoding="async">
+                            <span>Tailwind CSS</span>
+                        </div>
+                        <div class="skill-item">
+                            <img src="assets/icons/bootstrap-original.svg" alt="" aria-hidden="true" width="56" height="56" loading="lazy" decoding="async">
+                            <span>Bootstrap</span>
                         </div>
                     </div>
                 </div>
@@ -219,6 +231,10 @@
                         <div class="skill-item">
                             <img src="assets/icons/nodejs-original.svg" alt="" aria-hidden="true" width="56" height="56" loading="lazy" decoding="async">
                             <span>Node.js</span>
+                        </div>
+                        <div class="skill-item">
+                            <img src="assets/icons/express-original.svg" alt="" aria-hidden="true" width="56" height="56" loading="lazy" decoding="async">
+                            <span>Express</span>
                         </div>
                         <div class="skill-item">
                             <img src="assets/icons/python-original.svg" alt="" aria-hidden="true" width="56" height="56" loading="lazy" decoding="async">
@@ -248,12 +264,24 @@
                             <span>Firebase</span>
                         </div>
                         <div class="skill-item">
+                            <img src="assets/icons/vitejs-original.svg" alt="" aria-hidden="true" width="56" height="56" loading="lazy" decoding="async">
+                            <span>Vite</span>
+                        </div>
+                        <div class="skill-item">
+                            <img src="assets/icons/netlify-original.svg" alt="" aria-hidden="true" width="56" height="56" loading="lazy" decoding="async">
+                            <span>Netlify</span>
+                        </div>
+                        <div class="skill-item">
                             <img src="assets/icons/git-original.svg" alt="" aria-hidden="true" width="56" height="56" loading="lazy" decoding="async">
                             <span>Git</span>
                         </div>
                         <div class="skill-item">
                             <img src="assets/icons/github-original.svg" alt="" aria-hidden="true" width="56" height="56" loading="lazy" decoding="async">
                             <span>GitHub</span>
+                        </div>
+                        <div class="skill-item">
+                            <img src="assets/icons/pwa-original.svg" alt="" aria-hidden="true" width="56" height="56" loading="lazy" decoding="async">
+                            <span>PWA</span>
                         </div>
                     </div>
                 </div>
@@ -263,22 +291,77 @@
         <section id="projects" class="container">
             <h2 class="section-title" data-i18n="projects_title">04. Proyectos Seleccionados</h2>
             <div class="projects-grid">
-                <!-- Project 1: AgroRinde -->
-                <article class="project-card glass-card reveal">
+                <!-- Project 1 (Featured): AgroRinde -->
+                <article class="project-card project-card--featured glass-card reveal">
                     <div class="project-info">
                         <div class="project-title-row">
                             <h3>AgroRinde</h3>
                             <span class="edu-badge" data-i18n="project_agro_app_badge">App Móvil PWA · 2 Empresas</span>
                         </div>
                         <p data-i18n="project_agro_app_desc">Aplicación móvil (PWA) offline-first implementada para dos empresas contratistas de cosecha agropecuaria. Control operativo de kilogramos recolectados por lote y seguimiento detallado de camiones y bolsones.</p>
+                        <ul class="project-highlights">
+                            <li data-i18n="project_agro_feat1">Monitor de rindes en vivo (kg/ha, qq/ha) y exportación a CSV.</li>
+                            <li data-i18n="project_agro_feat2">Control operativo por tolvas, viajes de camión y bolsones.</li>
+                            <li data-i18n="project_agro_feat3">App de cabina offline-first con acceso rápido por PIN.</li>
+                        </ul>
                         <div class="project-tags">
                             <span><img src="assets/icons/react-original.svg" alt="" aria-hidden="true" width="14" height="14" loading="lazy" decoding="async"> React</span>
+                            <span><img src="assets/icons/typescript-original.svg" alt="" aria-hidden="true" width="14" height="14" loading="lazy" decoding="async"> TypeScript</span>
+                            <span><img src="assets/icons/tailwindcss-original.svg" alt="" aria-hidden="true" width="14" height="14" loading="lazy" decoding="async"> Tailwind CSS</span>
+                            <span><img src="assets/icons/vitejs-original.svg" alt="" aria-hidden="true" width="14" height="14" loading="lazy" decoding="async"> Vite</span>
                             <span><img src="assets/icons/firebase-original.svg" alt="" aria-hidden="true" width="14" height="14" loading="lazy" decoding="async"> Firebase</span>
-                            <span>TypeScript</span>
-                            <span>PWA</span>
+                            <span><img src="assets/icons/pwa-original.svg" alt="" aria-hidden="true" width="14" height="14" loading="lazy" decoding="async"> PWA</span>
                         </div>
                         <div class="project-links-container">
+                            <button type="button" class="small-btn small-btn--accent" id="open-agrorinde-gallery" data-i18n="project_agro_view_gallery">Ver capturas en grande</button>
                             <span class="project-status-pill" data-i18n="project_private_prod">En producción · Repositorio privado</span>
+                        </div>
+                    </div>
+
+                    <div class="project-media">
+                        <div class="carousel" id="agrorinde-carousel" role="region" aria-roledescription="carousel" aria-label="Capturas de la aplicación AgroRinde">
+                            <div class="carousel-controls">
+                                <button type="button" class="carousel-btn" data-direction="previous" aria-label="Captura anterior">‹</button>
+                                <button type="button" class="carousel-btn" data-direction="next" aria-label="Captura siguiente">›</button>
+                            </div>
+                            <div class="carousel-track" tabindex="0" role="group" aria-label="Galería de pantallas">
+                                <div class="carousel-slide" role="group" aria-roledescription="slide" aria-label="1 de 6" data-slide-index="0">
+                                    <button type="button" class="carousel-zoom-btn" data-zoom-index="0" aria-label="Ampliar captura 1">
+                                        <img src="assets/images/agrorinde/01-panel-admin.webp" alt="AgroRinde — Panel Administrador con total cosechado, rindes y exportación CSV" width="400" height="614" loading="lazy" decoding="async">
+                                    </button>
+                                </div>
+                                <div class="carousel-slide" role="group" aria-roledescription="slide" aria-label="2 de 6" data-slide-index="1">
+                                    <button type="button" class="carousel-zoom-btn" data-zoom-index="1" aria-label="Ampliar captura 2">
+                                        <img src="assets/images/agrorinde/02-monitoreo-tolvas.webp" alt="AgroRinde — Monitoreo en vivo de tolvas, camiones, bolsones y descargas" width="390" height="584" loading="lazy" decoding="async">
+                                    </button>
+                                </div>
+                                <div class="carousel-slide" role="group" aria-roledescription="slide" aria-label="3 de 6" data-slide-index="2">
+                                    <button type="button" class="carousel-zoom-btn" data-zoom-index="2" aria-label="Ampliar captura 3">
+                                        <img src="assets/images/agrorinde/03-seleccion-perfil.webp" alt="AgroRinde — Selección de perfil de tractoristas y panel de administración" width="406" height="685" loading="lazy" decoding="async">
+                                    </button>
+                                </div>
+                                <div class="carousel-slide" role="group" aria-roledescription="slide" aria-label="4 de 6" data-slide-index="3">
+                                    <button type="button" class="carousel-zoom-btn" data-zoom-index="3" aria-label="Ampliar captura 4">
+                                        <img src="assets/images/agrorinde/04-acceso-pin.webp" alt="AgroRinde — Acceso rápido con PIN numérico de 4 dígitos para operarios" width="382" height="690" loading="lazy" decoding="async">
+                                    </button>
+                                </div>
+                                <div class="carousel-slide" role="group" aria-roledescription="slide" aria-label="5 de 6" data-slide-index="4">
+                                    <button type="button" class="carousel-zoom-btn" data-zoom-index="4" aria-label="Ampliar captura 5">
+                                        <img src="assets/images/agrorinde/05-app-cabina.webp" alt="AgroRinde — App de cabina con lote activo, descarga a camión o bolsón y patentes" width="390" height="526" loading="lazy" decoding="async">
+                                    </button>
+                                </div>
+                                <div class="carousel-slide" role="group" aria-roledescription="slide" aria-label="6 de 6" data-slide-index="5">
+                                    <button type="button" class="carousel-zoom-btn" data-zoom-index="5" aria-label="Ampliar captura 6">
+                                        <img src="assets/images/agrorinde/06-carga-kilos.webp" alt="AgroRinde — Teclado táctil para carga rápida de kilogramos descargados" width="390" height="698" loading="lazy" decoding="async">
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="carousel-footer">
+                                <p class="carousel-caption" id="agrorinde-caption" data-i18n="agro_slide_1">Panel Administrador — Total cosechado, rindes y exportación CSV</p>
+                                <span class="carousel-counter" id="agrorinde-counter" aria-hidden="true">1 / 6</span>
+                            </div>
+                            <p class="visually-hidden" id="agrorinde-status" role="status" aria-live="polite"></p>
+                            <nav class="carousel-markers" id="agrorinde-markers" aria-label="Elegir captura"></nav>
                         </div>
                     </div>
                 </article>
@@ -291,10 +374,12 @@
                         </div>
                         <p data-i18n="project_agro_web_desc">Landing page corporativa responsiva para contratista agropecuario con catálogo de servicios (cosecha de precisión, siembra inteligente y corte capilar), galería interactiva, modo claro/oscuro y contacto directo.</p>
                         <div class="project-tags">
-                            <span>Astro</span>
+                            <span><img src="assets/icons/astro-original.svg" alt="" aria-hidden="true" width="14" height="14" loading="lazy" decoding="async"> Astro</span>
                             <span><img src="assets/icons/react-original.svg" alt="" aria-hidden="true" width="14" height="14" loading="lazy" decoding="async"> React</span>
                             <span><img src="assets/icons/nodejs-original.svg" alt="" aria-hidden="true" width="14" height="14" loading="lazy" decoding="async"> Node.js</span>
-                            <span>Tailwind CSS</span>
+                            <span><img src="assets/icons/express-original.svg" alt="" aria-hidden="true" width="14" height="14" loading="lazy" decoding="async"> Express</span>
+                            <span><img src="assets/icons/tailwindcss-original.svg" alt="" aria-hidden="true" width="14" height="14" loading="lazy" decoding="async"> Tailwind CSS</span>
+                            <span><img src="assets/icons/netlify-original.svg" alt="" aria-hidden="true" width="14" height="14" loading="lazy" decoding="async"> Netlify</span>
                         </div>
                         <div class="project-links-container">
                             <a href="https://github.com/DenisBorri/PaginaAgropecuaria" target="_blank" rel="noopener noreferrer"
@@ -406,6 +491,21 @@
             </div>
         </section>
     </main>
+
+    <dialog id="agrorinde-lightbox" class="lightbox-dialog" aria-labelledby="lightbox-caption">
+        <div class="lightbox-inner">
+            <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Cerrar vista ampliada">✕</button>
+            <div class="lightbox-stage">
+                <button type="button" class="lightbox-nav" id="lightbox-prev" aria-label="Captura anterior">‹</button>
+                <img id="lightbox-img" src="assets/images/agrorinde/01-panel-admin.webp" alt="">
+                <button type="button" class="lightbox-nav" id="lightbox-next" aria-label="Captura siguiente">›</button>
+            </div>
+            <div class="lightbox-meta">
+                <p id="lightbox-caption"></p>
+                <span id="lightbox-counter"></span>
+            </div>
+        </div>
+    </dialog>
 
     <footer>
         <p data-i18n="footer_rights">© 2026 Denis Borri. Todos los derechos reservados.</p>
