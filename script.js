@@ -258,6 +258,7 @@ const translations = {
         contact_phone_label: "WhatsApp / Teléfono",
         contact_location_label: "Ubicación",
         contact_location: "Arequito, Santa Fe, Argentina",
+        contact_map_title: "Mapa de ubicación: Arequito, Santa Fe, Argentina",
         form_channel_legend: "¿Por dónde quieres enviarme el mensaje?",
         form_channel_email: "Correo (Gmail)",
         form_channel_whatsapp: "WhatsApp",
@@ -368,6 +369,7 @@ const translations = {
         contact_phone_label: "WhatsApp / Phone",
         contact_location_label: "Location",
         contact_location: "Arequito, Santa Fe, Argentina",
+        contact_map_title: "Location map: Arequito, Santa Fe, Argentina",
         form_channel_legend: "How would you like to send your message?",
         form_channel_email: "Email (Gmail)",
         form_channel_whatsapp: "WhatsApp",
@@ -491,6 +493,11 @@ function updateLanguage(lang) {
     const abshineLogo = document.querySelector('.project-logo');
     if (abshineLogo) {
         abshineLogo.setAttribute('alt', t.abshine_logo_alt);
+    }
+
+    const contactMapIframe = document.getElementById('contact-map-iframe');
+    if (contactMapIframe) {
+        contactMapIframe.setAttribute('title', t.contact_map_title);
     }
 
     if (syncVisibleFormErrors) {

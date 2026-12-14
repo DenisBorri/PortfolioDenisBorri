@@ -1075,6 +1075,29 @@ a.contact-detail-value:hover {
     color: var(--accent-primary);
 }
 
+.contact-map {
+    flex: 1;
+    min-height: 195px;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: rgba(255, 255, 255, 0.03);
+    transition: border-color 0.25s ease;
+}
+
+.contact-map:hover {
+    border-color: var(--accent-border);
+}
+
+.contact-map iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-height: 195px;
+    border: 0;
+    filter: invert(90%) hue-rotate(180deg) brightness(92%) contrast(92%) saturate(85%);
+}
+
 .social-links {
     display: flex;
     flex-wrap: wrap;
@@ -1407,6 +1430,12 @@ footer p {
 
     .form-submit {
         width: 100%;
+    }
+
+    .contact-map,
+    .contact-map iframe {
+        min-height: 210px;
+        height: 210px;
     }
 
     .motion-toggle-btn {
