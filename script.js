@@ -1,60 +1,69 @@
 /**
- * Antigravity Portfolio Script
- * Handles canvas background particles and magnetic mouse interaction.
+ * Portfolio Denis Borri Script
+ * Handles background canvas particles (with reduced-motion & pause controls),
+ * scrollspy, progressive reveal, accessible mobile menu, i18n, and Netlify Forms.
  */
 
 const canvas = document.getElementById('antigravity-bg');
-const ctx = canvas.getContext('2d');
+const ctx = canvas ? canvas.getContext('2d') : null;
+const motionToggleBtn = document.getElementById('motion-toggle');
+const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
 
 let particlesArray = [];
-let hue = 0; // For subtle color cycling if needed
+let animationFrameId = null;
+let lastCanvasWidth = 0;
+let lastCanvasHeight = 0;
+let isMotionPaused = reducedMotionQuery.matches;
 
-// Mouse position object
+try {
+    const savedMotion = localStorage.getItem('portfolio_motion_paused');
+    if (savedMotion === 'true' && !reducedMotionQuery.matches) {
+        isMotionPaused = true;
+    }
+} catch (_) {
+    // Ignore storage access errors
+}
+
 const mouse = {
     x: undefined,
     y: undefined,
-    radius: 150 // Radius of interaction
-}
+    radius: 150
+};
 
-// Track mouse movement
-window.addEventListener('mousemove', function (event) {
+window.addEventListener('mousemove', (event) => {
     mouse.x = event.x;
     mouse.y = event.y;
+}, { passive: true });
+
+window.addEventListener('mouseout', () => {
+    mouse.x = undefined;
+    mouse.y = undefined;
 });
 
-// Resize canvas to fill screen
-function resizeCanvas() {
-    canvas.width = window.innerWidth;
-    canvas.height = window.innerHeight;
-    initParticles(); // Re-init particles on resize to maintain density
-}
+window.addEventListener('blur', () => {
+    mouse.x = undefined;
+    mouse.y = undefined;
+});
 
-window.addEventListener('resize', resizeCanvas);
-
-// Random number generator helper
 function randomRange(min, max) {
     return Math.random() * (max - min) + min;
 }
 
-// Particle Class
 class Particle {
     constructor() {
         this.x = Math.random() * canvas.width;
         this.y = Math.random() * canvas.height;
-        // Low velocity for "floating" feel (antigravity)
-        // Adjust these values to change base speed
-        this.size = Math.random() * 3 + 1; // Different sizes for depth
-        this.baseX = this.x;
-        this.baseY = this.y;
-        this.density = (Math.random() * 30) + 1; // Mass/Weight factor
-
-        // Random drift velocity
-        this.vx = randomRange(-0.5, 0.5);
-        this.vy = randomRange(-0.5, 0.5);
+        this.size = Math.random() * 2.5 + 1;
+        this.density = (Math.random() * 26) + 2;
+        this.vx = randomRange(-0.4, 0.4);
+        this.vy = randomRange(-0.4, 0.4);
+        this.color = Math.random() < 0.2
+            ? 'rgba(52, 211, 153, 0.28)'
+            : 'rgba(255, 255, 255, 0.18)';
     }
 
     draw() {
-        ctx.fillStyle = 'rgba(255, 255, 255, 0.2)'; // Faint white
+        ctx.fillStyle = this.color;
         ctx.beginPath();
         ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
         ctx.closePath();
@@ -62,38 +71,26 @@ class Particle {
     }
 
     update() {
-        // 1. Base Float Movement (Antigravity drift)
         this.x += this.vx;
         this.y += this.vy;
 
-        // Wrap around screen edges (Infinite space feel)
         if (this.x < 0) this.x = canvas.width;
         if (this.x > canvas.width) this.x = 0;
         if (this.y < 0) this.y = canvas.height;
         if (this.y > canvas.height) this.y = 0;
 
-        // 2. Mouse Interaction (Repulsion/Magnetic)
-        let dx = mouse.x - this.x;
-        let dy = mouse.y - this.y;
-        let distance = Math.sqrt(dx * dx + dy * dy);
+        if (mouse.x !== undefined && mouse.y !== undefined) {
+            const dx = mouse.x - this.x;
+            const dy = mouse.y - this.y;
+            const distance = Math.sqrt(dx * dx + dy * dy);
 
-        // If mouse is close enough
-        if (distance < mouse.radius) {
-            // Calculate force direction
-            const forceDirectionX = dx / distance;
-            const forceDirectionY = dy / distance;
-
-            // Force magnitude (stronger when closer)
-            const maxDistance = mouse.radius;
-            const force = (maxDistance - distance) / maxDistance;
-
-            // Direction multiplier: -1 for repulsion (push away), 1 for attraction
-            // We want repulsion to feel like displacing matter
-            const directionX = forceDirectionX * force * this.density;
-            const directionY = forceDirectionY * force * this.density;
-
-            this.x -= directionX;
-            this.y -= directionY;
+            if (distance > 0 && distance < mouse.radius) {
+                const forceDirectionX = dx / distance;
+                const forceDirectionY = dy / distance;
+                const force = (mouse.radius - distance) / mouse.radius;
+                this.x -= forceDirectionX * force * this.density;
+                this.y -= forceDirectionY * force * this.density;
+            }
         }
 
         this.draw();
@@ -101,185 +98,400 @@ class Particle {
 }
 
 function initParticles() {
+    if (!canvas) return;
     particlesArray = [];
-    // Number of particles based on screen area logic
-    const numberOfParticles = (canvas.height * canvas.width) / 9000;
-
+    const numberOfParticles = Math.min(110, Math.floor((canvas.height * canvas.width) / 11000));
     for (let i = 0; i < numberOfParticles; i++) {
         particlesArray.push(new Particle());
     }
 }
 
-function animate() {
-    // Clear canvas with slight fade trail for "smear" effect if desired, 
-    // but strict clear is cleaner for minimal style.
+function drawStaticParticles() {
+    if (!ctx || !canvas) return;
     ctx.clearRect(0, 0, canvas.width, canvas.height);
+    for (let i = 0; i < particlesArray.length; i++) {
+        particlesArray[i].draw();
+    }
+}
 
-    // Draw connections lines (constellations) - Optional, adds complexity
-    // connect(); 
+function animate() {
+    if (!ctx || !canvas || isMotionPaused || document.hidden) {
+        animationFrameId = null;
+        return;
+    }
 
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
     for (let i = 0; i < particlesArray.length; i++) {
         particlesArray[i].update();
     }
-    requestAnimationFrame(animate);
+    animationFrameId = window.requestAnimationFrame(animate);
 }
 
-// Optional: Join particles with lines if close
-function connect() {
-    let opacityValue = 1;
-    for (let a = 0; a < particlesArray.length; a++) {
-        for (let b = a; b < particlesArray.length; b++) {
-            let distance = ((particlesArray[a].x - particlesArray[b].x) * (particlesArray[a].x - particlesArray[b].x)) + ((particlesArray[a].y - particlesArray[b].y) * (particlesArray[a].y - particlesArray[b].y));
-            if (distance < (canvas.width / 7) * (canvas.height / 7)) {
-                opacityValue = 1 - (distance / 20000);
-                if (opacityValue > 0) {
-                    ctx.strokeStyle = 'rgba(255, 255, 255,' + opacityValue * 0.05 + ')';
-                    ctx.lineWidth = 1;
-                    ctx.beginPath();
-                    ctx.moveTo(particlesArray[a].x, particlesArray[a].y);
-                    ctx.lineTo(particlesArray[b].x, particlesArray[b].y);
-                    ctx.stroke();
-                }
-            }
-        }
+function startAnimationLoop() {
+    if (!isMotionPaused && !document.hidden && animationFrameId === null) {
+        animate();
     }
 }
 
-// Initialize
-resizeCanvas(); // Set size and init particles
-animate();
+function stopAnimationLoop() {
+    if (animationFrameId !== null) {
+        window.cancelAnimationFrame(animationFrameId);
+        animationFrameId = null;
+    }
+}
 
+function resizeCanvas(forceInit = false) {
+    if (!canvas) return;
+    const width = window.innerWidth;
+    const height = window.innerHeight;
+    const widthChanged = width !== lastCanvasWidth;
+    const significantHeightChange = Math.abs(height - lastCanvasHeight) > 120;
 
-// --- Custom Smooth Scroll with Easing ---
-// Provides a more noticeable and premium scroll effect than default CSS
-document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-    anchor.addEventListener('click', function (e) {
-        e.preventDefault();
-        const targetId = this.getAttribute('href');
-        const targetElement = document.querySelector(targetId);
+    canvas.width = width;
+    canvas.height = height;
 
-        if (!targetElement) return;
+    if (forceInit || widthChanged || significantHeightChange) {
+        lastCanvasWidth = width;
+        lastCanvasHeight = height;
+        initParticles();
+    }
 
-        const startPosition = window.pageYOffset;
-        const targetPosition = targetElement.getBoundingClientRect().top + window.pageYOffset;
-        const headerOffset = 100; // Match the CSS scroll-margin-top
-        const finalPosition = targetPosition - headerOffset;
-        const distance = finalPosition - startPosition;
-        const duration = 1500; // Duration in ms (1.5 seconds) - Slower and smoother
-        let start = null;
+    if (isMotionPaused) {
+        drawStaticParticles();
+    }
+}
 
-        function step(timestamp) {
-            if (!start) start = timestamp;
-            const progress = timestamp - start;
-
-            // Ease-in-out Cubic function for premium feel
-            // t = current time, b = start value, c = change in value, d = duration
-            const easeInOutCubic = (t, b, c, d) => {
-                t /= d / 2;
-                if (t < 1) return c / 2 * t * t * t + b;
-                t -= 2;
-                return c / 2 * (t * t * t + 2) + b;
-            };
-
-            const y = easeInOutCubic(progress, startPosition, distance, duration);
-
-            window.scrollTo(0, y);
-
-            if (progress < duration) {
-                window.requestAnimationFrame(step);
-            }
-        }
-
-        window.requestAnimationFrame(step);
-    });
+let resizeTimer = null;
+window.addEventListener('resize', () => {
+    window.clearTimeout(resizeTimer);
+    resizeTimer = window.setTimeout(() => resizeCanvas(false), 200);
 });
 
+document.addEventListener('visibilitychange', () => {
+    if (document.hidden) {
+        stopAnimationLoop();
+    } else {
+        startAnimationLoop();
+    }
+});
 
 // --- Language Switcher Logic ---
 const translations = {
     es: {
+        page_title: "Denis Borri | Analista Funcional & Desarrollador Web y Móvil",
+        meta_desc: "Portfolio de Denis Borri, Técnico Superior en Análisis Funcional de Sistemas Informáticos y Desarrollador Web & Móvil especializado en soluciones a medida para el sector agropecuario y contable.",
+        skip_to_content: "Saltar al contenido principal",
+        nav_aria_label: "Navegación principal",
+        lang_btn_aria: "Cambiar idioma a inglés",
+        menu_open_aria: "Abrir menú de navegación",
+        menu_close_aria: "Cerrar menú de navegación",
+        scroll_to_about_aria: "Ir a la sección Sobre Mí",
         nav_about: "Sobre Mí",
+        nav_education: "Formación",
         nav_skills: "Habilidades",
         nav_projects: "Proyectos",
         nav_contact: "Contacto",
-        hero_subtitle: "Denis Leandro Borri",
-        hero_title: "ANALISTA FUNCIONAL <br><span class='highlight'>EN SISTEMAS INFORMATICOS</span>",
-        hero_desc: "Desarrollador Frontend / Backend & Desarrollador UI/UX",
+        hero_subtitle: "Denis Borri",
+        hero_title: "ANALISTA FUNCIONAL <br><span class='highlight'>EN SISTEMAS INFORMÁTICOS</span>",
+        hero_desc: "Desarrollador Web & Móvil · Estudiante avanzado de Licenciatura en Sistemas de Información",
+        hero_cta_projects: "Ver Proyectos",
+        hero_cta_cv: "Descargar CV",
         hero_explore: "Explorar",
         about_title: "01. Sobre Mí",
-        about_text1: "Soy Analista En Sistemas Informáticos y Programador, enfocado en el desarrollo web y en la creación de soluciones digitales funcionales. Trabajo con HTML, CSS y JavaScript, combinando una base técnica sólida con una mirada práctica orientada a resolver problemas reales.",
-        about_text2: "Tengo experiencia desarrollando proyectos propios y emprendimientos, lo que me permitió integrar tecnología, organización y pensamiento estratégico. Me motiva aprender de forma constante y aplicar la programación para optimizar procesos y generar valor.",
-        skills_title: "02. Habilidades",
+        about_text1: "Soy Técnico Superior en Análisis Funcional de Sistemas Informáticos graduado y estudiante avanzado de la Licenciatura en Sistemas de Información en la Universidad Blas Pascal (más del 50% de la carrera aprobada).",
+        about_text2: "Me especializo en el desarrollo de software, aplicaciones web y móviles a medida para los sectores agropecuario y contable. Soy proactivo, resolutivo y comprometido con la mejora continua, buscando siempre soluciones prácticas que optimicen procesos reales.",
+        education_title: "02. Formación",
+        edu_academic_title: "Formación Académica",
+        edu_degree1_title: "Licenciatura en Sistemas de Información",
+        edu_degree1_status: "En curso (+50% aprobada)",
+        edu_degree1_inst: "Universidad Blas Pascal · Ingreso por equivalencias",
+        edu_degree2_title: "Técnico Superior en Análisis Funcional de Sistemas Informáticos",
+        edu_degree2_status: "Graduado · Título obtenido",
+        edu_degree2_inst: "Instituto Superior del Profesorado N° 62 \"Ángela Cullen\"",
+        edu_certs_title: "Formación Complementaria",
+        edu_cert1_title: "Inteligencia Artificial en la Educación",
+        edu_cert1_inst: "Curso de Formación · Uso responsable de la IA",
+        edu_cert2_title: "Introducción a la Seguridad Informática",
+        edu_cert2_inst: "EducaciónIT · Ciberseguridad básica",
+        edu_cert3_title: "Programa Provincial \"Yo Puedo Programar\"",
+        edu_cert3_inst: "Desarrollo Web (HTML, CSS y JavaScript)",
+        skills_title: "03. Habilidades",
         skills_frontend: "Frontend",
-        skills_backend: "Backend",
-        skills_tools: "Herramientas",
-        projects_title: "03. Proyectos Seleccionados",
-        project1_desc: "Sitio web desarrollado para AB Shine. Solución completa de presencia digital.",
-        project_future_title: "Próximamente",
-        project_future_desc: "Trabajando en nuevas ideas y soluciones innovadoras.",
-        contact_title: "04. Contacto",
-        contact_text: "¿Tienes un proyecto en mente que desafíe la gravedad? Hablemos.",
-        contact_cta: "Iniciar Conversación"
+        skills_backend: "Backend & BD",
+        skills_tools: "Herramientas & Cloud",
+        projects_title: "04. Proyectos Seleccionados",
+        project_agro_app_badge: "App Móvil PWA · 2 Empresas",
+        project_agro_app_desc: "Aplicación móvil (PWA) offline-first implementada para dos empresas contratistas de cosecha agropecuaria. Control operativo de kilogramos recolectados por lote y seguimiento detallado de camiones y bolsones.",
+        project_private_prod: "En producción · Repositorio privado",
+        project_agro_web_title: "AgroServicios — Contratista Rural",
+        project_agro_web_desc: "Landing page corporativa responsiva para contratista agropecuario con catálogo de servicios (cosecha de precisión, siembra inteligente y corte capilar), galería interactiva, modo claro/oscuro y contacto directo.",
+        project1_desc: "Tienda online (e-commerce) para la venta de productos de limpieza y estética vehicular. Incluye catálogo organizado por categorías, carrito de compras interactivo, registro e inicio de sesión de usuarios, historial de pedidos y panel de administración.",
+        contact_title: "05. Contacto",
+        contact_text: "¿Tienes un proyecto web o móvil en mente? Elige si prefieres escribirme por correo electrónico o por WhatsApp.",
+        contact_email_label: "Correo directo",
+        contact_phone_label: "WhatsApp / Teléfono",
+        contact_location_label: "Ubicación",
+        contact_location: "Arequito, Santa Fe, Argentina",
+        form_channel_legend: "¿Por dónde quieres enviarme el mensaje?",
+        form_channel_email: "Correo (Gmail)",
+        form_channel_whatsapp: "WhatsApp",
+        form_name_label: "Nombre",
+        form_email_label: "Correo electrónico",
+        form_email_label_optional: "Correo electrónico (opcional)",
+        form_message_label: "Mensaje",
+        form_name_placeholder: "Tu nombre",
+        form_email_placeholder: "tu@email.com",
+        form_message_placeholder: "Cuéntame sobre tu proyecto...",
+        form_submit_email: "Enviar por Correo",
+        form_submit_whatsapp: "Enviar por WhatsApp",
+        form_sending: "Enviando...",
+        form_success: "¡Mensaje enviado con éxito! Te responderé a la brevedad.",
+        form_whatsapp_opening: "Abriendo WhatsApp con tu mensaje listo para enviar.",
+        form_whatsapp_fallback_link: "Abrir WhatsApp manualmente",
+        form_email_fallback_link: "Enviar desde tu correo",
+        form_error: "No se pudo enviar el formulario.",
+        form_err_name: "Por favor, ingresa tu nombre.",
+        form_err_email: "Por favor, ingresa un correo electrónico válido.",
+        form_err_message: "Por favor, escribe un mensaje.",
+        whatsapp_greeting_prefix: "Hola Denis, soy",
+        whatsapp_email_prefix: "Mi correo:",
+        email_subject: "Contacto desde Portfolio",
+        abshine_logo_alt: "Logo de ABShine",
+        footer_rights: "© 2026 Denis Borri. Todos los derechos reservados.",
+        motion_pause: "Pausar fondo",
+        motion_resume: "Reanudar fondo"
     },
     en: {
+        page_title: "Denis Borri | Systems Analyst & Web and Mobile Developer",
+        meta_desc: "Portfolio of Denis Borri, Higher Technician in Functional Analysis of Information Systems and Web & Mobile Developer specialized in custom software for agriculture and accounting.",
+        skip_to_content: "Skip to main content",
+        nav_aria_label: "Primary navigation",
+        lang_btn_aria: "Switch language to Spanish",
+        menu_open_aria: "Open navigation menu",
+        menu_close_aria: "Close navigation menu",
+        scroll_to_about_aria: "Go to About Me section",
         nav_about: "About Me",
+        nav_education: "Education",
         nav_skills: "Skills",
         nav_projects: "Projects",
         nav_contact: "Contact",
-        hero_subtitle: "Denis Leandro Borri",
-        hero_title: "SYSTEMS ANALYST <br><span class='highlight'>& DEVELOPER</span>",
-        hero_desc: "Frontend / Backend Developer & UI/UX Designer",
+        hero_subtitle: "Denis Borri",
+        hero_title: "HIGHER TECHNICIAN IN <br><span class='highlight'>INFORMATION SYSTEMS</span>",
+        hero_desc: "Web & Mobile Developer · Senior Student in B.S. in Information Systems",
+        hero_cta_projects: "View Projects",
+        hero_cta_cv: "Download CV",
         hero_explore: "Explore",
         about_title: "01. About Me",
-        about_text1: "I am a Systems Analyst and Programmer, focused on web development and creating functional digital solutions. I work with HTML, CSS, and JavaScript, combining a solid technical foundation with a practical approach oriented towards solving real problems.",
-        about_text2: "I have experience developing personal projects and ventures, which allowed me to integrate technology, organization, and strategic thinking. I am motivated by constant learning and applying programming to optimize processes and generate value.",
-        skills_title: "02. Skills",
+        about_text1: "I am a graduated Higher Technician in Functional Analysis of Information Systems and a senior student in the Bachelor of Science in Information Systems at Universidad Blas Pascal (over 50% completed).",
+        about_text2: "I focus on custom software, web, and mobile application development for the agricultural and accounting sectors. I am proactive, solution-oriented, and committed to continuous improvement.",
+        education_title: "02. Education",
+        edu_academic_title: "Academic Background",
+        edu_degree1_title: "Bachelor of Science in Information Systems",
+        edu_degree1_status: "In Progress (+50% Completed)",
+        edu_degree1_inst: "Universidad Blas Pascal · Credit Transfer Program",
+        edu_degree2_title: "Higher Technician in Functional Analysis of Information Systems",
+        edu_degree2_status: "Graduated · Degree Earned",
+        edu_degree2_inst: "Instituto Superior del Profesorado N° 62 \"Ángela Cullen\"",
+        edu_certs_title: "Additional Training",
+        edu_cert1_title: "Artificial Intelligence in Education",
+        edu_cert1_inst: "Training Course · Responsible Use of AI",
+        edu_cert2_title: "Introduction to Information Security",
+        edu_cert2_inst: "EducaciónIT · Cybersecurity Fundamentals",
+        edu_cert3_title: "Provincial Program \"Yo Puedo Programar\"",
+        edu_cert3_inst: "Web Development (HTML, CSS & JavaScript)",
+        skills_title: "03. Skills",
         skills_frontend: "Frontend",
-        skills_backend: "Backend",
-        skills_tools: "Tools",
-        projects_title: "03. Selected Projects",
-        project1_desc: "Website developed for AB Shine. Complete digital presence solution.",
-        project_future_title: "Coming Soon",
-        project_future_desc: "Working on new ideas and innovative solutions.",
-        contact_title: "04. Contact",
-        contact_text: "Have a project in mind that defies gravity? Let's talk.",
-        contact_cta: "Start Conversation"
+        skills_backend: "Backend & DB",
+        skills_tools: "Tools & Cloud",
+        projects_title: "04. Selected Projects",
+        project_agro_app_badge: "Mobile PWA · 2 Client Companies",
+        project_agro_app_desc: "Offline-first mobile application (PWA) developed and deployed for two agricultural harvesting contractors. Operational tracking of harvested kilograms per field lot and detailed logistics monitoring of trucks and grain bags.",
+        project_private_prod: "In production · Private repository",
+        project_agro_web_title: "AgroServicios — Agricultural Contractor",
+        project_agro_web_desc: "Responsive corporate landing page for an agricultural contractor featuring a service catalog (precision harvesting, smart planting, and mechanical weed control), interactive gallery, light/dark mode, and direct contact.",
+        project1_desc: "E-commerce web application for automotive cleaning and detailing products. Features a categorized product catalog, interactive shopping cart, user registration and login, order history, and an admin management panel.",
+        contact_title: "05. Contact",
+        contact_text: "Have a web or mobile project in mind? Choose whether you prefer to reach out via email or WhatsApp.",
+        contact_email_label: "Direct email",
+        contact_phone_label: "WhatsApp / Phone",
+        contact_location_label: "Location",
+        contact_location: "Arequito, Santa Fe, Argentina",
+        form_channel_legend: "How would you like to send your message?",
+        form_channel_email: "Email (Gmail)",
+        form_channel_whatsapp: "WhatsApp",
+        form_name_label: "Name",
+        form_email_label: "Email",
+        form_email_label_optional: "Email (optional)",
+        form_message_label: "Message",
+        form_name_placeholder: "Your name",
+        form_email_placeholder: "you@email.com",
+        form_message_placeholder: "Tell me about your project...",
+        form_submit_email: "Send via Email",
+        form_submit_whatsapp: "Send via WhatsApp",
+        form_sending: "Sending...",
+        form_success: "Message sent successfully! I will get back to you soon.",
+        form_whatsapp_opening: "Opening WhatsApp with your message ready to send.",
+        form_whatsapp_fallback_link: "Open WhatsApp manually",
+        form_email_fallback_link: "Send using your email client",
+        form_error: "Could not send the form.",
+        form_err_name: "Please enter your name.",
+        form_err_email: "Please enter a valid email address.",
+        form_err_message: "Please enter a message.",
+        whatsapp_greeting_prefix: "Hi Denis, I'm",
+        whatsapp_email_prefix: "My email:",
+        email_subject: "Portfolio Contact",
+        abshine_logo_alt: "ABShine Logo",
+        footer_rights: "© 2026 Denis Borri. All rights reserved.",
+        motion_pause: "Pause background",
+        motion_resume: "Resume background"
     }
 };
 
 let currentLang = 'es';
+try {
+    const savedLang = localStorage.getItem('portfolio_lang');
+    if (savedLang === 'es' || savedLang === 'en') {
+        currentLang = savedLang;
+    }
+} catch (_) {
+    // Ignore storage access errors
+}
+
 const langToggleBtn = document.getElementById('lang-toggle');
+const primaryNav = document.getElementById('primary-nav');
+const scrollIndicator = document.querySelector('.scroll-indicator');
+const menuToggleBtn = document.getElementById('menu-toggle');
+const navMenu = document.getElementById('nav-menu');
+const navAnchors = document.querySelectorAll('.nav-links a');
+
+function syncMotionButtonLabel() {
+    if (!motionToggleBtn) return;
+    const key = isMotionPaused ? 'motion_resume' : 'motion_pause';
+    motionToggleBtn.textContent = translations[currentLang][key];
+}
+
+function syncMenuAria(isOpen) {
+    if (!menuToggleBtn) return;
+    menuToggleBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    const labelKey = isOpen ? 'menu_close_aria' : 'menu_open_aria';
+    menuToggleBtn.setAttribute('aria-label', translations[currentLang][labelKey]);
+}
+
+let syncVisibleFormErrors = null;
+let syncChannelUI = null;
 
 function updateLanguage(lang) {
+    const t = translations[lang];
+    if (!t) return;
+
     const elements = document.querySelectorAll('[data-i18n]');
-    elements.forEach(element => {
+    elements.forEach((element) => {
         const key = element.getAttribute('data-i18n');
-        if (translations[lang] && translations[lang][key]) {
-            // Check if content contains HTML tags (like <br> or <span>)
-            if (translations[lang][key].includes('<')) {
-                element.innerHTML = translations[lang][key];
+        if (t[key]) {
+            if (t[key].includes('<')) {
+                element.innerHTML = t[key];
             } else {
-                element.textContent = translations[lang][key];
+                element.textContent = t[key];
             }
         }
     });
 
-    // Update button text to show the OTHER language option (if current is ES, show EN)
-    if (lang === 'es') {
-        langToggleBtn.textContent = 'EN';
-    } else {
-        langToggleBtn.textContent = 'ES';
+    document.documentElement.lang = lang;
+    document.title = t.page_title;
+
+    const metaDesc = document.querySelector('meta[name="description"]');
+    if (metaDesc) {
+        metaDesc.setAttribute('content', t.meta_desc);
     }
 
-    // Update CV Link based on language
-    const cvBtn = document.getElementById('cv-btn');
-    if (cvBtn) {
-        if (lang === 'es') {
-            cvBtn.setAttribute('href', 'assets/CV_Denis_Borri.pdf');
-        } else {
-            cvBtn.setAttribute('href', 'assets/CV_Denis_Borri_EN.pdf');
-        }
+    if (primaryNav) {
+        primaryNav.setAttribute('aria-label', t.nav_aria_label);
     }
+
+    if (scrollIndicator) {
+        scrollIndicator.setAttribute('aria-label', t.scroll_to_about_aria);
+    }
+
+    if (langToggleBtn) {
+        langToggleBtn.textContent = lang === 'es' ? 'EN' : 'ES';
+        langToggleBtn.setAttribute('aria-label', t.lang_btn_aria);
+    }
+
+    const cvHref = lang === 'es' ? 'assets/CV_Denis_Borri.pdf' : 'assets/CV_Denis_Borri_EN.pdf';
+    ['cv-btn', 'hero-cv-btn'].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.setAttribute('href', cvHref);
+    });
+
+    const nameInput = document.getElementById('contact-name');
+    const emailInput = document.getElementById('contact-email');
+    const messageInput = document.getElementById('contact-message');
+    if (nameInput) nameInput.placeholder = t.form_name_placeholder;
+    if (emailInput) emailInput.placeholder = t.form_email_placeholder;
+    if (messageInput) messageInput.placeholder = t.form_message_placeholder;
+
+    const directEmailLink = document.getElementById('direct-email-link');
+    if (directEmailLink) {
+        directEmailLink.setAttribute('href', `mailto:borridenis@gmail.com?subject=${encodeURIComponent(t.email_subject)}`);
+    }
+
+    const abshineLogo = document.querySelector('.project-logo');
+    if (abshineLogo) {
+        abshineLogo.setAttribute('alt', t.abshine_logo_alt);
+    }
+
+    if (syncVisibleFormErrors) {
+        syncVisibleFormErrors();
+    }
+
+    if (syncChannelUI) {
+        syncChannelUI();
+    }
+
+    syncMotionButtonLabel();
+    syncMenuAria(navMenu ? navMenu.classList.contains('nav-active') : false);
+
+    try {
+        localStorage.setItem('portfolio_lang', lang);
+    } catch (_) {
+        // Ignore storage access errors
+    }
+}
+
+// Initialize Canvas & Motion State
+function applyMotionState() {
+    document.body.classList.toggle('motion-paused', isMotionPaused);
+    syncMotionButtonLabel();
+    if (isMotionPaused) {
+        stopAnimationLoop();
+        drawStaticParticles();
+    } else {
+        startAnimationLoop();
+    }
+}
+
+resizeCanvas(true);
+applyMotionState();
+
+if (motionToggleBtn) {
+    motionToggleBtn.addEventListener('click', () => {
+        isMotionPaused = !isMotionPaused;
+        try {
+            localStorage.setItem('portfolio_motion_paused', String(isMotionPaused));
+        } catch (_) {
+            // Ignore storage access errors
+        }
+        applyMotionState();
+    });
+}
+
+reducedMotionQuery.addEventListener('change', (event) => {
+    isMotionPaused = event.matches;
+    applyMotionState();
+});
+
+if (currentLang !== 'es') {
+    updateLanguage(currentLang);
 }
 
 if (langToggleBtn) {
@@ -289,28 +501,302 @@ if (langToggleBtn) {
     });
 }
 
-
 // --- Mobile Menu Logic ---
-const hamburger = document.querySelector('.hamburger');
-const navLinks = document.querySelector('.nav-links');
-const links = document.querySelectorAll('.nav-links li');
+const mobileMediaQuery = window.matchMedia('(max-width: 768px)');
 
-if (hamburger) {
-    hamburger.addEventListener('click', () => {
-        // Toggle Nav
-        navLinks.classList.toggle('nav-active');
-        // Hamburger Animation
-        hamburger.classList.toggle('toggle');
+function syncNavInert() {
+    if (!navMenu) return;
+    const isMobile = mobileMediaQuery.matches;
+    const isOpen = navMenu.classList.contains('nav-active');
+    navMenu.inert = isMobile && !isOpen;
+}
 
-        // Animate Links (Optional refinement if needed, currently CSS handles simple fade)
+function closeMobileMenu(returnFocus = false) {
+    if (!navMenu || !menuToggleBtn) return;
+    navMenu.classList.remove('nav-active');
+    menuToggleBtn.classList.remove('toggle');
+    syncMenuAria(false);
+    syncNavInert();
+    if (returnFocus) {
+        menuToggleBtn.focus();
+    }
+}
+
+if (menuToggleBtn && navMenu) {
+    menuToggleBtn.addEventListener('click', () => {
+        const isOpen = navMenu.classList.toggle('nav-active');
+        menuToggleBtn.classList.toggle('toggle', isOpen);
+        syncMenuAria(isOpen);
+        syncNavInert();
     });
 }
 
-// Close menu when a link is clicked
-links.forEach(link => {
-    link.addEventListener('click', () => {
-        navLinks.classList.remove('nav-active');
-        hamburger.classList.remove('toggle');
+mobileMediaQuery.addEventListener('change', () => {
+    if (!mobileMediaQuery.matches && navMenu && navMenu.classList.contains('nav-active')) {
+        closeMobileMenu(false);
+    } else {
+        syncNavInert();
+    }
+});
+
+syncNavInert();
+
+navAnchors.forEach((anchor) => {
+    anchor.addEventListener('click', () => {
+        closeMobileMenu(false);
     });
 });
 
+document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && navMenu && navMenu.classList.contains('nav-active')) {
+        closeMobileMenu(true);
+    }
+});
+
+// --- Header Scroll State & Active Nav Scrollspy ---
+const glassHeader = document.querySelector('.glass-header');
+function updateHeaderScroll() {
+    if (!glassHeader) return;
+    glassHeader.classList.toggle('scrolled', window.scrollY > 30);
+}
+window.addEventListener('scroll', updateHeaderScroll, { passive: true });
+updateHeaderScroll();
+
+const sectionLinks = new Map();
+document.querySelectorAll('.nav-links a[href^="#"]').forEach((link) => {
+    const id = link.getAttribute('href').slice(1);
+    if (id) sectionLinks.set(id, link);
+});
+
+if ('IntersectionObserver' in window && sectionLinks.size > 0) {
+    const spyObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            const activeId = entry.target.id;
+            sectionLinks.forEach((link, id) => {
+                const isActive = id === activeId;
+                link.classList.toggle('active', isActive);
+                if (isActive) {
+                    link.setAttribute('aria-current', 'location');
+                } else {
+                    link.removeAttribute('aria-current');
+                }
+            });
+        });
+    }, { rootMargin: '-35% 0px -55% 0px', threshold: 0 });
+
+    sectionLinks.forEach((_, id) => {
+        const sectionEl = document.getElementById(id);
+        if (sectionEl) spyObserver.observe(sectionEl);
+    });
+}
+
+// --- Scroll Reveal Observer ---
+const revealElements = document.querySelectorAll('.reveal');
+if ('IntersectionObserver' in window && !reducedMotionQuery.matches && revealElements.length > 0) {
+    document.documentElement.classList.add('js-reveal-ready');
+    const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('revealed');
+                revealObserver.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+    revealElements.forEach((el) => revealObserver.observe(el));
+}
+
+// --- Contact Channel Selector, Validation & Netlify Forms / WhatsApp ---
+const contactForm = document.getElementById('contact-form');
+if (contactForm) {
+    const nameField = document.getElementById('contact-name');
+    const emailField = document.getElementById('contact-email');
+    const emailLabel = document.getElementById('contact-email-label');
+    const messageField = document.getElementById('contact-message');
+    const submitBtn = document.getElementById('form-submit-btn');
+    const formStatus = document.getElementById('form-status');
+    const channelRadios = contactForm.querySelectorAll('input[name="contact_channel"]');
+
+    function getSelectedChannel() {
+        const checked = contactForm.querySelector('input[name="contact_channel"]:checked');
+        return checked ? checked.value : 'email';
+    }
+
+    function setFieldError(field, errorId, message) {
+        const errorEl = document.getElementById(errorId);
+        if (!field || !errorEl) return;
+        if (message) {
+            field.setAttribute('aria-invalid', 'true');
+            errorEl.textContent = message;
+        } else {
+            field.removeAttribute('aria-invalid');
+            errorEl.textContent = '';
+        }
+    }
+
+    function validateField(field) {
+        const t = translations[currentLang];
+        const value = field.value.trim();
+        const channel = getSelectedChannel();
+
+        if (field === nameField) {
+            const msg = value.length === 0 ? t.form_err_name : '';
+            setFieldError(nameField, 'contact-name-error', msg);
+            return !msg;
+        }
+        if (field === emailField) {
+            if (channel === 'whatsapp' && value.length === 0) {
+                setFieldError(emailField, 'contact-email-error', '');
+                return true;
+            }
+            const validEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+            const msg = !validEmail ? t.form_err_email : '';
+            setFieldError(emailField, 'contact-email-error', msg);
+            return !msg;
+        }
+        if (field === messageField) {
+            const msg = value.length === 0 ? t.form_err_message : '';
+            setFieldError(messageField, 'contact-message-error', msg);
+            return !msg;
+        }
+        return true;
+    }
+
+    function showStatusWithLink(className, text, href, linkLabel) {
+        if (!formStatus) return;
+        formStatus.className = `form-status ${className}`;
+        formStatus.textContent = `${text} `;
+        if (href && linkLabel) {
+            const link = document.createElement('a');
+            link.href = href;
+            link.textContent = linkLabel;
+            if (href.startsWith('https://')) {
+                link.target = '_blank';
+                link.rel = 'noopener noreferrer';
+            }
+            formStatus.appendChild(link);
+        }
+    }
+
+    syncChannelUI = function () {
+        const t = translations[currentLang];
+        const channel = getSelectedChannel();
+        const isWhatsapp = channel === 'whatsapp';
+
+        if (emailField) {
+            emailField.required = !isWhatsapp;
+            if (isWhatsapp && emailField.value.trim().length === 0) {
+                setFieldError(emailField, 'contact-email-error', '');
+            }
+        }
+        if (emailLabel) {
+            emailLabel.textContent = isWhatsapp ? t.form_email_label_optional : t.form_email_label;
+        }
+        if (submitBtn) {
+            submitBtn.textContent = isWhatsapp ? t.form_submit_whatsapp : t.form_submit_email;
+        }
+    };
+
+    syncVisibleFormErrors = function () {
+        [nameField, emailField, messageField].forEach((field) => {
+            if (field && field.getAttribute('aria-invalid') === 'true') {
+                validateField(field);
+            }
+        });
+    };
+
+    channelRadios.forEach((radio) => {
+        radio.addEventListener('change', () => {
+            syncChannelUI();
+            if (formStatus) {
+                formStatus.className = 'form-status';
+                formStatus.textContent = '';
+            }
+        });
+    });
+
+    [nameField, emailField, messageField].forEach((field) => {
+        if (!field) return;
+        field.addEventListener('input', () => {
+            if (field.getAttribute('aria-invalid') === 'true') {
+                validateField(field);
+            }
+        });
+    });
+
+    syncChannelUI();
+
+    contactForm.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        const t = translations[currentLang];
+        const channel = getSelectedChannel();
+
+        const isNameValid = validateField(nameField);
+        const isEmailValid = validateField(emailField);
+        const isMessageValid = validateField(messageField);
+
+        if (!isNameValid || !isEmailValid || !isMessageValid) {
+            const firstInvalid = [nameField, emailField, messageField].find(
+                (f) => f && f.getAttribute('aria-invalid') === 'true'
+            );
+            if (firstInvalid) firstInvalid.focus();
+            return;
+        }
+
+        const nameVal = nameField ? nameField.value.trim() : '';
+        const emailVal = emailField ? emailField.value.trim() : '';
+        const messageVal = messageField ? messageField.value.trim() : '';
+
+        if (channel === 'whatsapp') {
+            const parts = [`${t.whatsapp_greeting_prefix} ${nameVal}.`, '', messageVal];
+            if (emailVal) {
+                parts.push('', `${t.whatsapp_email_prefix} ${emailVal}`);
+            }
+            const waUrl = `https://wa.me/5493464554909?text=${encodeURIComponent(parts.join('\n'))}`;
+            window.open(waUrl, '_blank', 'noopener,noreferrer');
+            showStatusWithLink('success', t.form_whatsapp_opening, waUrl, t.form_whatsapp_fallback_link);
+            if (nameField) nameField.value = '';
+            if (emailField) emailField.value = '';
+            if (messageField) messageField.value = '';
+            [nameField, emailField, messageField].forEach((f) => {
+                if (f) f.removeAttribute('aria-invalid');
+            });
+            return;
+        }
+
+        if (submitBtn) submitBtn.disabled = true;
+        if (formStatus) {
+            formStatus.className = 'form-status';
+            formStatus.textContent = t.form_sending;
+        }
+
+        try {
+            const response = await fetch('/', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                body: new URLSearchParams(new FormData(contactForm)).toString()
+            });
+
+            if (!response.ok) {
+                throw new Error(`HTTP ${response.status}`);
+            }
+
+            contactForm.reset();
+            syncChannelUI();
+            [nameField, emailField, messageField].forEach((f) => {
+                if (f) f.removeAttribute('aria-invalid');
+            });
+            if (formStatus) {
+                formStatus.className = 'form-status success';
+                formStatus.textContent = t.form_success;
+            }
+        } catch (_) {
+            const mailBody = `${nameVal}${emailVal ? ` (${emailVal})` : ''}\n\n${messageVal}`;
+            const mailtoUrl = `mailto:borridenis@gmail.com?subject=${encodeURIComponent(t.email_subject)}&body=${encodeURIComponent(mailBody)}`;
+            showStatusWithLink('error', t.form_error, mailtoUrl, t.form_email_fallback_link);
+        } finally {
+            if (submitBtn) submitBtn.disabled = false;
+        }
+    });
+}

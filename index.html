@@ -4,143 +4,256 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Antigravity | Desarrollador & Diseñador</title>
+    <meta name="theme-color" content="#070a0d">
+    <title>Denis Borri | Analista Funcional &amp; Desarrollador Web y Móvil</title>
+    <meta name="description"
+        content="Portfolio de Denis Borri, Técnico Superior en Análisis Funcional de Sistemas Informáticos y Desarrollador Web &amp; Móvil especializado en soluciones a medida para el sector agropecuario y contable.">
+    <meta name="author" content="Denis Borri">
+    <link rel="canonical" href="https://portfoliodenisborri.netlify.app/">
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="es_AR">
+    <meta property="og:url" content="https://portfoliodenisborri.netlify.app/">
+    <meta property="og:title" content="Denis Borri | Analista Funcional &amp; Desarrollador Web y Móvil">
+    <meta property="og:description"
+        content="Técnico Superior en Análisis Funcional de Sistemas Informáticos y Desarrollador Web &amp; Móvil especializado en soluciones a medida para el sector agropecuario y contable.">
+    <meta property="og:image" content="https://portfoliodenisborri.netlify.app/assets/images/profile.jpg">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Denis Borri | Analista Funcional &amp; Desarrollador Web y Móvil">
+    <meta name="twitter:description"
+        content="Técnico Superior en Análisis Funcional de Sistemas Informáticos y Desarrollador Web &amp; Móvil especializado en soluciones a medida para el sector agropecuario y contable.">
+    <meta name="twitter:image" content="https://portfoliodenisborri.netlify.app/assets/images/profile.jpg">
+
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Denis Borri",
+      "jobTitle": "Técnico Superior en Análisis Funcional de Sistemas Informáticos & Desarrollador Web y Móvil",
+      "url": "https://portfoliodenisborri.netlify.app/",
+      "email": "mailto:borridenis@gmail.com",
+      "telephone": "+54-9-3464-554909",
+      "image": "https://portfoliodenisborri.netlify.app/assets/images/profile.jpg",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Arequito",
+        "addressRegion": "Santa Fe",
+        "addressCountry": "AR"
+      },
+      "sameAs": [
+        "https://github.com/DenisBorri",
+        "https://www.linkedin.com/in/denis-borri-865b2b15b/"
+      ],
+      "alumniOf": [
+        {
+          "@type": "EducationalOrganization",
+          "name": "Instituto Superior del Profesorado N° 62 Ángela Cullen"
+        },
+        {
+          "@type": "CollegeOrUniversity",
+          "name": "Universidad Blas Pascal"
+        }
+      ]
+    }
+    </script>
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
-    <link rel="stylesheet" type='text/css' href="https://cdn.jsdelivr.net/gh/devicon/devicon@latest/devicon.min.css" />
 </head>
 
 <body>
-    <canvas id="antigravity-bg"></canvas>
+    <a href="#main-content" class="skip-link" data-i18n="skip_to_content">Saltar al contenido principal</a>
+    <canvas id="antigravity-bg" aria-hidden="true"></canvas>
 
     <header class="glass-header">
-        <nav>
-            <div class="logo">PORTFOLIO</div>
-            <ul class="nav-links">
+        <nav id="primary-nav" aria-label="Navegación principal">
+            <a href="#hero" class="logo">DENIS BORRI</a>
+            <ul id="nav-menu" class="nav-links">
                 <li><a href="#about" data-i18n="nav_about">Sobre Mí</a></li>
+                <li><a href="#education" data-i18n="nav_education">Formación</a></li>
                 <li><a href="#skills" data-i18n="nav_skills">Habilidades</a></li>
                 <li><a href="#projects" data-i18n="nav_projects">Proyectos</a></li>
                 <li><a href="#contact" data-i18n="nav_contact">Contacto</a></li>
-                <li><button id="lang-toggle" class="lang-btn">EN</button></li>
+                <li><button id="lang-toggle" class="lang-btn" type="button" aria-label="Cambiar idioma a inglés">EN</button></li>
                 <li><a href="assets/CV_Denis_Borri.pdf" download class="cv-btn" id="cv-btn">CV</a></li>
             </ul>
-            <div class="hamburger">
-                <span></span>
-                <span></span>
-                <span></span>
-            </div>
+            <button type="button" class="hamburger" id="menu-toggle" aria-label="Abrir menú de navegación"
+                aria-expanded="false" aria-controls="nav-menu">
+                <span aria-hidden="true"></span>
+                <span aria-hidden="true"></span>
+                <span aria-hidden="true"></span>
+            </button>
         </nav>
     </header>
 
-    <main>
+    <main id="main-content" tabindex="-1">
         <section id="hero">
-            <div class="hero-content" data-tilt>
-                <div class="subtitle" data-i18n="hero_subtitle">Denis Leandro Borri</div>
-                <h1 data-i18n="hero_title">ANALISTA FUNCIONAL <br><span class="highlight">EN SISTEMAS
-                        INFORMATICOS</span></h1>
-                <p data-i18n="hero_desc">Desarrollador Frontend / Backend & Desarrollador UI/UX</p>
+            <div class="hero-content">
+                <div class="subtitle" data-i18n="hero_subtitle">Denis Borri</div>
+                <h1 data-i18n="hero_title">ANALISTA FUNCIONAL <br><span class="highlight">EN SISTEMAS INFORMÁTICOS</span></h1>
+                <p data-i18n="hero_desc">Desarrollador Web &amp; Móvil · Estudiante avanzado de Licenciatura en Sistemas de Información</p>
+                <div class="hero-actions">
+                    <a href="#projects" class="btn-primary" data-i18n="hero_cta_projects">Ver Proyectos</a>
+                    <a href="assets/CV_Denis_Borri.pdf" download class="btn-secondary" id="hero-cv-btn"
+                        data-i18n="hero_cta_cv">Descargar CV</a>
+                </div>
             </div>
-            <div class="scroll-indicator">
+            <a href="#about" class="scroll-indicator" aria-label="Ir a la sección Sobre Mí">
                 <span data-i18n="hero_explore">Explorar</span>
-                <div class="line"></div>
-            </div>
+                <div class="line" aria-hidden="true"></div>
+            </a>
         </section>
 
         <section id="about" class="container">
             <h2 class="section-title" data-i18n="about_title">01. Sobre Mí</h2>
-            <div class="about-grid">
+            <div class="about-grid reveal">
                 <div class="about-text">
-                    <p data-i18n="about_text1">Soy Analista En Sistemas Informáticos y Programador, enfocado en el
-                        desarrollo web y en la creación de soluciones digitales funcionales. Trabajo con HTML, CSS y
-                        JavaScript, combinando una base técnica sólida con una mirada práctica orientada a resolver
-                        problemas reales.</p>
-                    <p data-i18n="about_text2">Tengo experiencia desarrollando proyectos propios y emprendimientos, lo
-                        que me permitió integrar tecnología, organización y pensamiento estratégico. Me motiva aprender
-                        de forma constante y aplicar la programación para optimizar procesos y generar valor.</p>
+                    <p data-i18n="about_text1">Soy Técnico Superior en Análisis Funcional de Sistemas Informáticos graduado y estudiante avanzado de la Licenciatura en Sistemas de Información en la Universidad Blas Pascal (más del 50% de la carrera aprobada).</p>
+                    <p data-i18n="about_text2">Me especializo en el desarrollo de software, aplicaciones web y móviles a medida para los sectores agropecuario y contable. Soy proactivo, resolutivo y comprometido con la mejora continua, buscando siempre soluciones prácticas que optimicen procesos reales.</p>
                 </div>
                 <div class="about-visual">
                     <div class="avatar-container glass-card float-anim">
-                        <img src="assets/images/profile.jpg" alt="Denis Leandro Borri" class="avatar-img">
+                        <picture>
+                            <source srcset="assets/images/profile.webp" type="image/webp">
+                            <img src="assets/images/profile.jpg" alt="Denis Borri" class="avatar-img" width="682"
+                                height="1024" loading="lazy" decoding="async">
+                        </picture>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="education" class="container">
+            <h2 class="section-title" data-i18n="education_title">02. Formación</h2>
+            <div class="education-grid">
+                <div class="glass-card edu-card reveal">
+                    <h3 class="edu-column-title" data-i18n="edu_academic_title">Formación Académica</h3>
+                    <div class="edu-list">
+                        <div class="edu-item">
+                            <div class="edu-header">
+                                <h4 data-i18n="edu_degree1_title">Licenciatura en Sistemas de Información</h4>
+                                <span class="edu-badge" data-i18n="edu_degree1_status">En curso (+50% aprobada)</span>
+                            </div>
+                            <p class="edu-inst" data-i18n="edu_degree1_inst">Universidad Blas Pascal · Ingreso por equivalencias</p>
+                        </div>
+                        <div class="edu-item">
+                            <div class="edu-header">
+                                <h4 data-i18n="edu_degree2_title">Técnico Superior en Análisis Funcional de Sistemas Informáticos</h4>
+                                <span class="edu-badge" data-i18n="edu_degree2_status">Graduado · Título obtenido</span>
+                            </div>
+                            <p class="edu-inst" data-i18n="edu_degree2_inst">Instituto Superior del Profesorado N° 62 "Ángela Cullen"</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glass-card edu-card reveal">
+                    <h3 class="edu-column-title" data-i18n="edu_certs_title">Formación Complementaria</h3>
+                    <div class="edu-list">
+                        <div class="edu-item">
+                            <div class="edu-header">
+                                <h4 data-i18n="edu_cert1_title">Inteligencia Artificial en la Educación</h4>
+                                <span class="edu-badge">2024</span>
+                            </div>
+                            <p class="edu-inst" data-i18n="edu_cert1_inst">Curso de Formación · Uso responsable de la IA</p>
+                        </div>
+                        <div class="edu-item">
+                            <div class="edu-header">
+                                <h4 data-i18n="edu_cert2_title">Introducción a la Seguridad Informática</h4>
+                                <span class="edu-badge">2023</span>
+                            </div>
+                            <p class="edu-inst" data-i18n="edu_cert2_inst">EducaciónIT · Ciberseguridad básica</p>
+                        </div>
+                        <div class="edu-item">
+                            <div class="edu-header">
+                                <h4 data-i18n="edu_cert3_title">Programa Provincial "Yo Puedo Programar"</h4>
+                                <span class="edu-badge">2023</span>
+                            </div>
+                            <p class="edu-inst" data-i18n="edu_cert3_inst">Desarrollo Web (HTML, CSS y JavaScript)</p>
+                        </div>
                     </div>
                 </div>
             </div>
         </section>
 
         <section id="skills" class="container">
-            <h2 class="section-title" data-i18n="skills_title">02. Habilidades</h2>
+            <h2 class="section-title" data-i18n="skills_title">03. Habilidades</h2>
             <div class="skills-container">
                 <!-- Frontend Column -->
-                <div class="skill-category glass-card">
+                <div class="skill-category glass-card reveal">
                     <h3 class="category-title" data-i18n="skills_frontend">Frontend</h3>
                     <div class="skills-grid">
                         <div class="skill-item">
-                            <img src="assets/icons/html5-original.svg" alt="HTML5">
+                            <img src="assets/icons/html5-original.svg" alt="" aria-hidden="true" width="56" height="56" loading="lazy" decoding="async">
                             <span>HTML5</span>
                         </div>
                         <div class="skill-item">
-                            <img src="assets/icons/css3-original.svg" alt="CSS3">
+                            <img src="assets/icons/css3-original.svg" alt="" aria-hidden="true" width="56" height="56" loading="lazy" decoding="async">
                             <span>CSS3</span>
                         </div>
                         <div class="skill-item">
-                            <img src="assets/icons/javascript-original.svg" alt="JavaScript">
+                            <img src="assets/icons/javascript-original.svg" alt="" aria-hidden="true" width="56" height="56" loading="lazy" decoding="async">
                             <span>JavaScript</span>
                         </div>
                         <div class="skill-item">
-                            <img src="assets/icons/react-original.svg" alt="React">
+                            <img src="assets/icons/bootstrap-original.svg" alt="" aria-hidden="true" width="56" height="56" loading="lazy" decoding="async">
+                            <span>Bootstrap</span>
+                        </div>
+                        <div class="skill-item">
+                            <img src="assets/icons/react-original.svg" alt="" aria-hidden="true" width="56" height="56" loading="lazy" decoding="async">
                             <span>React</span>
                         </div>
-
                     </div>
                 </div>
 
-                <!-- Backend Column -->
-                <div class="skill-category glass-card">
-                    <h3 class="category-title" data-i18n="skills_backend">Backend</h3>
+                <!-- Backend & BD Column -->
+                <div class="skill-category glass-card reveal">
+                    <h3 class="category-title" data-i18n="skills_backend">Backend &amp; BD</h3>
                     <div class="skills-grid">
                         <div class="skill-item">
-                            <img src="assets/icons/nodejs-original.svg" alt="Node.js">
+                            <img src="assets/icons/nodejs-original.svg" alt="" aria-hidden="true" width="56" height="56" loading="lazy" decoding="async">
                             <span>Node.js</span>
                         </div>
                         <div class="skill-item">
-                            <img src="assets/icons/python-original.svg" alt="Python">
+                            <img src="assets/icons/python-original.svg" alt="" aria-hidden="true" width="56" height="56" loading="lazy" decoding="async">
                             <span>Python</span>
                         </div>
                         <div class="skill-item">
-                            <img src="assets/icons/mysql-original.svg" alt="SQL">
+                            <img src="assets/icons/visualbasic-original.svg" alt="" aria-hidden="true" width="56" height="56" loading="lazy" decoding="async">
+                            <span>Visual Basic</span>
+                        </div>
+                        <div class="skill-item">
+                            <img src="assets/icons/mysql-original.svg" alt="" aria-hidden="true" width="56" height="56" loading="lazy" decoding="async">
                             <span>MySQL</span>
                         </div>
                         <div class="skill-item">
-                            <img src="assets/icons/microsoftsqlserver-original.svg" alt="SQL Server">
+                            <img src="assets/icons/microsoftsqlserver-original.svg" alt="" aria-hidden="true" width="56" height="56" loading="lazy" decoding="async">
                             <span>SQL Server</span>
-                        </div>
-                        <div class="skill-item">
-                            <img src="assets/icons/visualbasic-original.svg" alt="Visual Basic">
-                            <span>Visual Basic</span>
                         </div>
                     </div>
                 </div>
 
-                <!-- Tools Column -->
-                <div class="skill-category glass-card">
-                    <h3 class="category-title" data-i18n="skills_tools">Herramientas</h3>
+                <!-- Tools & Cloud Column -->
+                <div class="skill-category glass-card reveal">
+                    <h3 class="category-title" data-i18n="skills_tools">Herramientas &amp; Cloud</h3>
                     <div class="skills-grid">
                         <div class="skill-item">
-                            <img src="assets/icons/git-original.svg" alt="Git">
-                            <span>Git</span>
-                        </div>
-                        <div class="skill-item">
-                            <img src="assets/icons/github-original.svg" alt="GitHub">
-                            <span>GitHub</span>
-                        </div>
-                        <div class="skill-item">
-                            <img src="assets/icons/firebase-original.svg" alt="Firebase">
+                            <img src="assets/icons/firebase-original.svg" alt="" aria-hidden="true" width="56" height="56" loading="lazy" decoding="async">
                             <span>Firebase</span>
                         </div>
                         <div class="skill-item">
-                            <img src="assets/icons/bootstrap-original.svg" alt="Bootstrap">
-                            <span>Bootstrap</span>
+                            <img src="assets/icons/git-original.svg" alt="" aria-hidden="true" width="56" height="56" loading="lazy" decoding="async">
+                            <span>Git</span>
+                        </div>
+                        <div class="skill-item">
+                            <img src="assets/icons/github-original.svg" alt="" aria-hidden="true" width="56" height="56" loading="lazy" decoding="async">
+                            <span>GitHub</span>
                         </div>
                     </div>
                 </div>
@@ -148,56 +261,74 @@
         </section>
 
         <section id="projects" class="container">
-            <h2 class="section-title" data-i18n="projects_title">03. Proyectos Seleccionados</h2>
+            <h2 class="section-title" data-i18n="projects_title">04. Proyectos Seleccionados</h2>
             <div class="projects-grid">
-                <!-- Project 1: AB Shine -->
-                <article class="project-card glass-card">
+                <!-- Project 1: AgroRinde -->
+                <article class="project-card glass-card reveal">
                     <div class="project-info">
-                        <div class="project-header">
-                            <img src="assets/images/abshine-logo.png" alt="AB Shine Logo" class="project-logo">
-                            <h3>ABShine</h3>
+                        <div class="project-title-row">
+                            <h3>AgroRinde</h3>
+                            <span class="edu-badge" data-i18n="project_agro_app_badge">App Móvil PWA · 2 Empresas</span>
                         </div>
-                        <p data-i18n="project1_desc">Sitio web desarrollado para AB Shine. Solución completa de
-                            presencia digital.</p>
+                        <p data-i18n="project_agro_app_desc">Aplicación móvil (PWA) offline-first implementada para dos empresas contratistas de cosecha agropecuaria. Control operativo de kilogramos recolectados por lote y seguimiento detallado de camiones y bolsones.</p>
                         <div class="project-tags">
-                            <span><img src="assets/icons/html5-original.svg" alt="HTML" style="width:14px;">
-                                HTML</span>
-                            <span><img src="assets/icons/css3-original.svg" alt="CSS" style="width:14px;">
-                                CSS</span>
-                            <span><img src="assets/icons/javascript-original.svg" alt="JS" style="width:14px;">
-                                JavaScript</span>
+                            <span><img src="assets/icons/react-original.svg" alt="" aria-hidden="true" width="14" height="14" loading="lazy" decoding="async"> React</span>
+                            <span><img src="assets/icons/firebase-original.svg" alt="" aria-hidden="true" width="14" height="14" loading="lazy" decoding="async"> Firebase</span>
+                            <span>TypeScript</span>
+                            <span>PWA</span>
                         </div>
                         <div class="project-links-container">
-                            <a href="https://github.com/alebati123/SitioWeb_ABshine.git" target="_blank"
+                            <span class="project-status-pill" data-i18n="project_private_prod">En producción · Repositorio privado</span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Project 2: AgroServicios - Contratista Rural -->
+                <article class="project-card glass-card reveal">
+                    <div class="project-info">
+                        <div class="project-title-row">
+                            <h3 data-i18n="project_agro_web_title">AgroServicios — Contratista Rural</h3>
+                        </div>
+                        <p data-i18n="project_agro_web_desc">Landing page corporativa responsiva para contratista agropecuario con catálogo de servicios (cosecha de precisión, siembra inteligente y corte capilar), galería interactiva, modo claro/oscuro y contacto directo.</p>
+                        <div class="project-tags">
+                            <span>Astro</span>
+                            <span><img src="assets/icons/react-original.svg" alt="" aria-hidden="true" width="14" height="14" loading="lazy" decoding="async"> React</span>
+                            <span><img src="assets/icons/nodejs-original.svg" alt="" aria-hidden="true" width="14" height="14" loading="lazy" decoding="async"> Node.js</span>
+                            <span>Tailwind CSS</span>
+                        </div>
+                        <div class="project-links-container">
+                            <a href="https://github.com/DenisBorri/PaginaAgropecuaria" target="_blank" rel="noopener noreferrer"
                                 class="small-btn">
-                                <img src="assets/icons/github-original.svg" alt="GitHub"
-                                    style="width:16px; margin-right:5px; filter: invert(1);"> GitHub
+                                <img src="assets/icons/github-original.svg" alt="" aria-hidden="true" width="16" height="16" loading="lazy" decoding="async"> GitHub
                             </a>
-                            <a href="https://abshine.netlify.app/" target="_blank" class="small-btn">
-                                <span>🚀</span> Online
+                            <a href="https://darioborri.netlify.app/" target="_blank" rel="noopener noreferrer" class="small-btn">
+                                <span aria-hidden="true">🚀</span> Online
                             </a>
                         </div>
                     </div>
                 </article>
 
-                <!-- Project 2: Coming Soon -->
-                <article class="project-card glass-card coming-soon">
+                <!-- Project 3: AB Shine -->
+                <article class="project-card glass-card reveal">
                     <div class="project-info">
-                        <h3 data-i18n="project_future_title">Próximamente</h3>
-                        <p data-i18n="project_future_desc">Trabajando en nuevas ideas y soluciones innovadoras.</p>
-                        <div class="project-tags">
-                            <span>...</span>
+                        <div class="project-header">
+                            <img src="assets/images/abshine-logo.png" alt="Logo de ABShine" class="project-logo" width="80" height="72" loading="lazy" decoding="async">
+                            <h3>ABShine</h3>
                         </div>
-                    </div>
-                </article>
-
-                <!-- Project 3: Coming Soon -->
-                <article class="project-card glass-card coming-soon">
-                    <div class="project-info">
-                        <h3 data-i18n="project_future_title">Próximamente</h3>
-                        <p data-i18n="project_future_desc">Trabajando en nuevas ideas y soluciones innovadoras.</p>
+                        <p data-i18n="project1_desc">Tienda online (e-commerce) para la venta de productos de limpieza y estética vehicular. Incluye catálogo organizado por categorías, carrito de compras interactivo, registro e inicio de sesión de usuarios, historial de pedidos y panel de administración.</p>
                         <div class="project-tags">
-                            <span>...</span>
+                            <span><img src="assets/icons/html5-original.svg" alt="" aria-hidden="true" width="14" height="14" loading="lazy" decoding="async"> HTML</span>
+                            <span><img src="assets/icons/css3-original.svg" alt="" aria-hidden="true" width="14" height="14" loading="lazy" decoding="async"> CSS</span>
+                            <span><img src="assets/icons/javascript-original.svg" alt="" aria-hidden="true" width="14" height="14" loading="lazy" decoding="async"> JavaScript</span>
+                        </div>
+                        <div class="project-links-container">
+                            <a href="https://github.com/alebati123/SitioWeb_ABshine.git" target="_blank" rel="noopener noreferrer"
+                                class="small-btn">
+                                <img src="assets/icons/github-original.svg" alt="" aria-hidden="true" width="16" height="16" loading="lazy" decoding="async"> GitHub
+                            </a>
+                            <a href="https://abshine.netlify.app/" target="_blank" rel="noopener noreferrer" class="small-btn">
+                                <span aria-hidden="true">🚀</span> Online
+                            </a>
                         </div>
                     </div>
                 </article>
@@ -205,27 +336,84 @@
         </section>
 
         <section id="contact" class="container">
-            <h2 class="section-title" data-i18n="contact_title">04. Contacto</h2>
-            <div class="contact-wrapper glass-card">
-                <p data-i18n="contact_text">¿Tienes un proyecto en mente que desafíe la gravedad? Hablemos.</p>
-                <a href="https://mail.google.com/mail/?view=cm&fs=1&to=denisborri6@gmail.com&su=Contacto%20desde%20Portfolio"
-                    target="_blank" class="cta-button" data-i18n="contact_cta">Iniciar
-                    Conversación</a>
+            <h2 class="section-title" data-i18n="contact_title">05. Contacto</h2>
+            <div class="contact-layout reveal">
+                <div class="contact-info glass-card">
+                    <div>
+                        <p class="contact-intro" data-i18n="contact_text">¿Tienes un proyecto web o móvil en mente? Elige si prefieres escribirme por correo electrónico o por WhatsApp.</p>
+                        <div class="contact-details">
+                            <div class="contact-detail-item">
+                                <span class="contact-detail-label" data-i18n="contact_email_label">Correo directo</span>
+                                <a href="mailto:borridenis@gmail.com?subject=Contacto%20desde%20Portfolio" id="direct-email-link" class="contact-detail-value">borridenis@gmail.com</a>
+                            </div>
+                            <div class="contact-detail-item">
+                                <span class="contact-detail-label" data-i18n="contact_phone_label">WhatsApp / Teléfono</span>
+                                <a href="https://wa.me/5493464554909" target="_blank" rel="noopener noreferrer" class="contact-detail-value">+54 9 3464 554909</a>
+                            </div>
+                            <div class="contact-detail-item">
+                                <span class="contact-detail-label" data-i18n="contact_location_label">Ubicación</span>
+                                <span class="contact-detail-value" data-i18n="contact_location">Arequito, Santa Fe, Argentina</span>
+                            </div>
+                        </div>
+                    </div>
 
-                <div class="social-links">
-                    <a href="https://github.com/DenisBorri" target="_blank">GitHub</a>
-                    <a href="https://www.linkedin.com/in/denis-borri-865b2b15b/" target="_blank">LinkedIn</a>
-                    <a href="https://www.instagram.com/borrdenis/" target="_blank">Instagram</a>
+                    <div class="social-links">
+                        <a href="https://github.com/DenisBorri" target="_blank" rel="noopener noreferrer">GitHub</a>
+                        <a href="https://www.linkedin.com/in/denis-borri-865b2b15b/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                        <a href="https://www.instagram.com/borrdenis/" target="_blank" rel="noopener noreferrer">Instagram</a>
+                    </div>
+                </div>
+
+                <div class="contact-form-card glass-card">
+                    <form name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" class="contact-form" id="contact-form" novalidate>
+                        <input type="hidden" name="form-name" value="contact">
+                        <input type="hidden" name="subject" value="Nuevo mensaje desde Portfolio — %{submissionId}">
+                        <p class="visually-hidden" aria-hidden="true">
+                            <label>No completar: <input name="bot-field" tabindex="-1" autocomplete="off"></label>
+                        </p>
+                        <fieldset class="channel-fieldset">
+                            <legend data-i18n="form_channel_legend">¿Por dónde quieres enviarme el mensaje?</legend>
+                            <div class="channel-options">
+                                <label class="channel-option">
+                                    <input type="radio" name="contact_channel" value="email" checked>
+                                    <span class="channel-pill" data-i18n="form_channel_email">Correo (Gmail)</span>
+                                </label>
+                                <label class="channel-option">
+                                    <input type="radio" name="contact_channel" value="whatsapp">
+                                    <span class="channel-pill" data-i18n="form_channel_whatsapp">WhatsApp</span>
+                                </label>
+                            </div>
+                        </fieldset>
+                        <div class="form-group">
+                            <label for="contact-name" data-i18n="form_name_label">Nombre</label>
+                            <input type="text" id="contact-name" name="name" required autocomplete="name" aria-describedby="contact-name-error" placeholder="Tu nombre">
+                            <span class="field-error" id="contact-name-error" role="alert"></span>
+                        </div>
+                        <div class="form-group">
+                            <label for="contact-email" id="contact-email-label" data-i18n="form_email_label">Correo electrónico</label>
+                            <input type="email" id="contact-email" name="email" required autocomplete="email" aria-describedby="contact-email-error" placeholder="tu@email.com">
+                            <span class="field-error" id="contact-email-error" role="alert"></span>
+                        </div>
+                        <div class="form-group">
+                            <label for="contact-message" data-i18n="form_message_label">Mensaje</label>
+                            <textarea id="contact-message" name="message" rows="4" required aria-describedby="contact-message-error" placeholder="Cuéntame sobre tu proyecto..."></textarea>
+                            <span class="field-error" id="contact-message-error" role="alert"></span>
+                        </div>
+                        <button type="submit" class="btn-primary form-submit" id="form-submit-btn" data-i18n="form_submit_email">Enviar por Correo</button>
+                        <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+                    </form>
                 </div>
             </div>
         </section>
     </main>
 
     <footer>
-        <p>© 2026 Denis Borri. Todos los derechos reservados. <span style="color:var(--accent-color)"></span></p>
+        <p data-i18n="footer_rights">© 2026 Denis Borri. Todos los derechos reservados.</p>
     </footer>
 
-    <script src="script.js"></script>
+    <button type="button" id="motion-toggle" class="motion-toggle-btn" data-i18n="motion_pause">Pausar fondo</button>
+
+    <script src="script.js" defer></script>
 </body>
 
 </html>
