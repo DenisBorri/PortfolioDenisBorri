@@ -220,25 +220,35 @@ const translations = {
         skills_backend: "Backend & BD",
         skills_tools: "Herramientas & Cloud",
         projects_title: "04. Proyectos Seleccionados",
-        project_agro_app_badge: "App Móvil PWA · 2 Empresas",
-        project_agro_app_desc: "Aplicación móvil (PWA) offline-first implementada para dos empresas contratistas de cosecha agropecuaria. Control operativo de kilogramos recolectados por lote y seguimiento detallado de camiones y bolsones.",
-        project_agro_feat1: "Monitor de rindes en vivo (kg/ha, qq/ha) y exportación a CSV.",
-        project_agro_feat2: "Control operativo por tolvas, viajes de camión y bolsones.",
-        project_agro_feat3: "App de cabina offline-first con acceso rápido por PIN.",
+        project_agro_app_badge: "PWA Web & Móvil · 2 Empresas",
+        project_agro_app_desc: "Plataforma PWA offline-first (App de Cabina móvil + Panel Administrador web) implementada para dos empresas contratistas agropecuarias. Centraliza el control de cosecha en tiempo real con Cloud Firestore, gestión de lotes y campañas, auditoría de descargas y dashboard analítico comparativo de rindes.",
+        project_agro_feat1: "Monitor en vivo por tolvas, camiones y bolsones, con corrección/anulación de descargas y exportación a CSV (resumen y detalle).",
+        project_agro_feat2: "Dashboard analítico con gráficos interactivos (Recharts): evolución histórica por lote, comparativa entre campañas y participación por cultivo (kg/ha y qq/ha).",
+        project_agro_feat3: "App móvil de cabina offline-first con PIN de 4 dígitos, patentes, bolsones abiertos/cerrados, reapertura de viajes y sincronización automática.",
+        project_agro_feat4: "Gestión completa de lotes físicos, hectáreas, cultivos (maíz, soja, trigo, avena) y activación o cierre de campañas.",
         project_agro_view_gallery: "Ver capturas en grande",
-        project_private_prod: "En producción · Repositorio privado",
-        agro_slide_1: "Panel Administrador — Total cosechado, rindes y exportación CSV",
-        agro_slide_2: "Monitoreo en vivo — Control por tolvas, camiones y bolsones",
-        agro_slide_3: "Inicio de sesión — Selección de tolvas y perfil administrador",
-        agro_slide_4: "Acceso rápido — Ingreso con PIN numérico para operarios",
-        agro_slide_5: "App de cabina — Selección de lote, camión o bolsón y patentes",
-        agro_slide_6: "Carga táctil — Registro ágil de kilogramos descargados en tolva",
-        agro_alt_1: "AgroRinde — Panel Administrador con total cosechado, rindes y exportación CSV",
-        agro_alt_2: "AgroRinde — Monitoreo en vivo de tolvas, camiones, bolsones y descargas",
-        agro_alt_3: "AgroRinde — Selección de perfil de tractoristas y panel de administración",
-        agro_alt_4: "AgroRinde — Acceso rápido con PIN numérico de 4 dígitos para operarios",
-        agro_alt_5: "AgroRinde — App de cabina con lote activo, descarga a camión o bolsón y patentes",
-        agro_alt_6: "AgroRinde — Teclado táctil para carga rápida de kilogramos descargados",
+        carousel_device_desktop: "Escritorio",
+        carousel_device_mobile: "Móvil",
+        agro_slide_1: "Panel Administrador — Monitor en vivo de tolvas, total cosechado, rindes y exportación CSV",
+        agro_slide_2: "Históricos y Rindes — Evolución histórica por lote filtrable por campañas",
+        agro_slide_3: "Analítica por Cultivo — Tabla comparativa vs promedio, rinde promedio y distribución en toneladas",
+        agro_slide_4: "Auditoría de Descargas — Registro sincronizado en Firestore con filtros, corrección y anulación",
+        agro_slide_5: "Lotes y Campañas — Gestión de campos, hectáreas, cultivos y activación/cierre de campañas",
+        agro_slide_6: "App Móvil — Selección de perfil (tolvas/admin) con caché offline en Cloud Firestore",
+        agro_slide_7: "App de Cabina (Camión) — Registro de patentes, viajes y teclado táctil de kilogramos",
+        agro_slide_8: "App de Cabina (Bolsón) — Apertura y cierre de bolsones con control rápido en lote",
+        agro_slide_9: "Historial de Tolva — Descargas sincronizadas del día y reapertura de camiones cerrados",
+        agro_slide_10: "Dashboard Comparativo Completo — Vista integral entre lotes, campañas y cultivos (exportable a CSV)",
+        agro_alt_1: "AgroRinde — Monitor en vivo del Panel Administrador con tolvas, total cosechado, rindes y exportación CSV",
+        agro_alt_2: "AgroRinde — Dashboard de evolución histórica por lote con filtros por año y promedio ponderado",
+        agro_alt_3: "AgroRinde — Tabla comparativa de rindes por cultivo y gráficos de participación en toneladas",
+        agro_alt_4: "AgroRinde — Auditoría de descargas sincronizadas en Firestore con opciones para corregir o anular",
+        agro_alt_5: "AgroRinde — Gestión de lotes físicos, hectáreas y campañas de cosecha activas y cerradas",
+        agro_alt_6: "AgroRinde — Selección de perfil móvil para tractoristas y administrador con caché offline en Firestore",
+        agro_alt_7: "AgroRinde — App de cabina móvil para descarga a camión, patentes registradas y teclado táctil",
+        agro_alt_8: "AgroRinde — App de cabina móvil para apertura, carga y cierre de bolsones en lote",
+        agro_alt_9: "AgroRinde — Historial de descargas de tolva con reapertura de viajes de camión cerrados",
+        agro_alt_10: "AgroRinde — Vista completa del dashboard comparativo entre lotes, campañas y cultivos exportable a CSV",
         carousel_region_aria: "Capturas de la aplicación AgroRinde",
         carousel_track_aria: "Galería de pantallas",
         carousel_prev_aria: "Captura anterior",
@@ -283,6 +293,7 @@ const translations = {
         whatsapp_greeting_prefix: "Hola Denis, soy",
         whatsapp_email_prefix: "Mi correo:",
         email_subject: "Contacto desde Portfolio",
+        agrorinde_logo_alt: "Logo de AgroRinde",
         abshine_logo_alt: "Logo de ABShine",
         footer_rights: "© 2026 Denis Borri. Todos los derechos reservados.",
         motion_pause: "Pausar fondo",
@@ -331,25 +342,35 @@ const translations = {
         skills_backend: "Backend & DB",
         skills_tools: "Tools & Cloud",
         projects_title: "04. Selected Projects",
-        project_agro_app_badge: "Mobile PWA · 2 Client Companies",
-        project_agro_app_desc: "Offline-first mobile application (PWA) developed and deployed for two agricultural harvesting contractors. Operational tracking of harvested kilograms per field lot and detailed logistics monitoring of trucks and grain bags.",
-        project_agro_feat1: "Live yield monitor (kg/ha, qq/ha) and CSV report export.",
-        project_agro_feat2: "Operational tracking across grain carts, trucks, and grain bags.",
-        project_agro_feat3: "Offline-first cabin app with quick 4-digit PIN access.",
+        project_agro_app_badge: "Web & Mobile PWA · 2 Client Companies",
+        project_agro_app_desc: "Offline-first PWA platform (Mobile Cabin App + Web Admin Dashboard) built for two agricultural harvesting contractors. Centralizes real-time harvest tracking with Cloud Firestore, field lot & campaign management, unload auditing, and comparative yield analytics.",
+        project_agro_feat1: "Live monitoring across grain carts, trucks, and grain bags, with unload editing/voiding and summary or detailed CSV export.",
+        project_agro_feat2: "Interactive Recharts analytics dashboard: historical lot yield trends, multi-campaign comparisons, and crop breakdown (kg/ha & qq/ha).",
+        project_agro_feat3: "Offline-first mobile cabin app featuring 4-digit PIN login, truck plates, open/closed grain bags, trip reopening, and auto-sync.",
+        project_agro_feat4: "Full management of physical field lots, acreage, crops (corn, soy, wheat, oats), and active/closed harvest campaigns.",
         project_agro_view_gallery: "View full screenshots",
-        project_private_prod: "In production · Private repository",
-        agro_slide_1: "Admin Dashboard — Total harvested, yield metrics, and CSV export",
-        agro_slide_2: "Live Monitoring — Real-time grain carts, trucks, and grain bags",
-        agro_slide_3: "Profile Selection — Operator grain carts and admin login",
-        agro_slide_4: "Quick PIN Access — 4-digit numeric keypad for operators",
-        agro_slide_5: "Cabin App — Active field lot, destination type, and truck plates",
-        agro_slide_6: "Touch Keypad — Fast entry of unloaded grain kilograms",
-        agro_alt_1: "AgroRinde — Admin Dashboard showing harvested totals, yield metrics, and CSV export",
-        agro_alt_2: "AgroRinde — Live monitoring of grain carts, trucks, grain bags, and unloads",
-        agro_alt_3: "AgroRinde — Operator grain cart profile selector and admin login",
-        agro_alt_4: "AgroRinde — Quick 4-digit numeric PIN login for operators",
-        agro_alt_5: "AgroRinde — Cabin app with active field lot, truck/bag destination, and plates",
-        agro_alt_6: "AgroRinde — Touch keypad for quick unloaded kilogram entry",
+        carousel_device_desktop: "Desktop",
+        carousel_device_mobile: "Mobile",
+        agro_slide_1: "Admin Dashboard — Live grain cart monitor, harvested totals, yields, and CSV export",
+        agro_slide_2: "History & Yields — Historical lot yield trends filterable by harvest year",
+        agro_slide_3: "Crop Analytics — Comparative yield table vs average, crop averages, and tonnage share",
+        agro_slide_4: "Unload Audit Log — Firestore-synced unloads with filters, editing, and voiding",
+        agro_slide_5: "Lots & Campaigns — Field setup, acreage, crops, and campaign lifecycle management",
+        agro_slide_6: "Mobile App — Operator cart & admin profile login with offline Firestore cache",
+        agro_slide_7: "Cabin App (Truck) — Truck plate tracking, active trips, and touch kilogram keypad",
+        agro_slide_8: "Cabin App (Grain Bag) — Opening, loading, and closing grain bags in the field",
+        agro_slide_9: "Cart History — Daily synced unloads and reopening closed truck trips",
+        agro_slide_10: "Full Comparative Dashboard — Unified multi-lot, multi-campaign, and crop analytics (CSV exportable)",
+        agro_alt_1: "AgroRinde — Admin live monitor showing grain carts, harvested total, yield metrics, and CSV export",
+        agro_alt_2: "AgroRinde — Historical lot yield evolution chart with year filters and weighted average",
+        agro_alt_3: "AgroRinde — Crop yield comparison table and tonnage share charts",
+        agro_alt_4: "AgroRinde — Firestore-synced unload audit table with edit and void actions",
+        agro_alt_5: "AgroRinde — Physical field lots, acreage, and harvest campaign management",
+        agro_alt_6: "AgroRinde — Mobile profile login for operators and admin with offline Firestore cache",
+        agro_alt_7: "AgroRinde — Mobile cabin app for truck unloads, registered plates, and touch keypad",
+        agro_alt_8: "AgroRinde — Mobile cabin app for opening, loading, and closing grain bags",
+        agro_alt_9: "AgroRinde — Grain cart unload history and closed truck trip reopening",
+        agro_alt_10: "AgroRinde — Full comparative analytics dashboard across lots, campaigns, and crops",
         carousel_region_aria: "AgroRinde application screenshots",
         carousel_track_aria: "Screen gallery",
         carousel_prev_aria: "Previous screenshot",
@@ -394,6 +415,7 @@ const translations = {
         whatsapp_greeting_prefix: "Hi Denis, I'm",
         whatsapp_email_prefix: "My email:",
         email_subject: "Portfolio Contact",
+        agrorinde_logo_alt: "AgroRinde Logo",
         abshine_logo_alt: "ABShine Logo",
         footer_rights: "© 2026 Denis Borri. All rights reserved.",
         motion_pause: "Pause background",
@@ -490,7 +512,12 @@ function updateLanguage(lang) {
         directEmailLink.setAttribute('href', `mailto:borridenis@gmail.com?subject=${encodeURIComponent(t.email_subject)}`);
     }
 
-    const abshineLogo = document.querySelector('.project-logo');
+    const agrorindeLogo = document.getElementById('agrorinde-logo');
+    if (agrorindeLogo) {
+        agrorindeLogo.setAttribute('alt', t.agrorinde_logo_alt);
+    }
+
+    const abshineLogo = document.getElementById('abshine-logo');
     if (abshineLogo) {
         abshineLogo.setAttribute('alt', t.abshine_logo_alt);
     }
@@ -679,6 +706,7 @@ if (agroCarousel) {
     const prevBtn = agroCarousel.querySelector('[data-direction="previous"]');
     const nextBtn = agroCarousel.querySelector('[data-direction="next"]');
     const captionEl = document.getElementById('agrorinde-caption');
+    const deviceEl = document.getElementById('agrorinde-device');
     const counterEl = document.getElementById('agrorinde-counter');
     const statusEl = document.getElementById('agrorinde-status');
     const markersNav = document.getElementById('agrorinde-markers');
@@ -722,6 +750,11 @@ if (agroCarousel) {
         const captionKey = `agro_slide_${idx + 1}`;
         if (captionEl && t[captionKey]) {
             captionEl.textContent = t[captionKey];
+        }
+        if (deviceEl && slides[idx]) {
+            const zoomBtn = slides[idx].querySelector('.carousel-zoom-btn');
+            const device = zoomBtn ? zoomBtn.getAttribute('data-device') : 'desktop';
+            deviceEl.textContent = device === 'mobile' ? t.carousel_device_mobile : t.carousel_device_desktop;
         }
         if (counterEl) {
             counterEl.textContent = `${idx + 1} / ${slides.length}`;

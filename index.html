@@ -295,14 +295,18 @@
                 <article class="project-card project-card--featured glass-card reveal">
                     <div class="project-info">
                         <div class="project-title-row">
-                            <h3>AgroRinde</h3>
-                            <span class="edu-badge" data-i18n="project_agro_app_badge">App Móvil PWA · 2 Empresas</span>
+                            <div class="project-brand">
+                                <img src="assets/images/agrorinde-logo.svg" id="agrorinde-logo" alt="Logo de AgroRinde" class="project-logo project-logo--square" width="44" height="44" loading="lazy" decoding="async">
+                                <h3>AgroRinde</h3>
+                            </div>
+                            <span class="edu-badge" data-i18n="project_agro_app_badge">PWA Web &amp; Móvil · 2 Empresas</span>
                         </div>
-                        <p data-i18n="project_agro_app_desc">Aplicación móvil (PWA) offline-first implementada para dos empresas contratistas de cosecha agropecuaria. Control operativo de kilogramos recolectados por lote y seguimiento detallado de camiones y bolsones.</p>
+                        <p data-i18n="project_agro_app_desc">Plataforma PWA offline-first (App de Cabina móvil + Panel Administrador web) implementada para dos empresas contratistas agropecuarias. Centraliza el control de cosecha en tiempo real con Cloud Firestore, gestión de lotes y campañas, auditoría de descargas y dashboard analítico comparativo de rindes.</p>
                         <ul class="project-highlights">
-                            <li data-i18n="project_agro_feat1">Monitor de rindes en vivo (kg/ha, qq/ha) y exportación a CSV.</li>
-                            <li data-i18n="project_agro_feat2">Control operativo por tolvas, viajes de camión y bolsones.</li>
-                            <li data-i18n="project_agro_feat3">App de cabina offline-first con acceso rápido por PIN.</li>
+                            <li data-i18n="project_agro_feat1">Monitor en vivo por tolvas, camiones y bolsones, con corrección/anulación de descargas y exportación a CSV (resumen y detalle).</li>
+                            <li data-i18n="project_agro_feat2">Dashboard analítico con gráficos interactivos (Recharts): evolución histórica por lote, comparativa entre campañas y participación por cultivo (kg/ha y qq/ha).</li>
+                            <li data-i18n="project_agro_feat3">App móvil de cabina offline-first con PIN de 4 dígitos, patentes, bolsones abiertos/cerrados, reapertura de viajes y sincronización automática.</li>
+                            <li data-i18n="project_agro_feat4">Gestión completa de lotes físicos, hectáreas, cultivos (maíz, soja, trigo, avena) y activación o cierre de campañas.</li>
                         </ul>
                         <div class="project-tags">
                             <span><img src="assets/icons/react-original.svg" alt="" aria-hidden="true" width="14" height="14" loading="lazy" decoding="async"> React</span>
@@ -314,7 +318,6 @@
                         </div>
                         <div class="project-links-container">
                             <button type="button" class="small-btn small-btn--accent" id="open-agrorinde-gallery" data-i18n="project_agro_view_gallery">Ver capturas en grande</button>
-                            <span class="project-status-pill" data-i18n="project_private_prod">En producción · Repositorio privado</span>
                         </div>
                     </div>
 
@@ -325,40 +328,63 @@
                                 <button type="button" class="carousel-btn" data-direction="next" aria-label="Captura siguiente">›</button>
                             </div>
                             <div class="carousel-track" tabindex="0" role="group" aria-label="Galería de pantallas">
-                                <div class="carousel-slide" role="group" aria-roledescription="slide" aria-label="1 de 6" data-slide-index="0">
-                                    <button type="button" class="carousel-zoom-btn" data-zoom-index="0" aria-label="Ampliar captura 1">
-                                        <img src="assets/images/agrorinde/01-panel-admin.webp" alt="AgroRinde — Panel Administrador con total cosechado, rindes y exportación CSV" width="400" height="614" loading="lazy" decoding="async">
+                                <div class="carousel-slide" role="group" aria-roledescription="slide" aria-label="1 de 10" data-slide-index="0">
+                                    <button type="button" class="carousel-zoom-btn carousel-zoom-btn--desktop" data-zoom-index="0" data-device="desktop" aria-label="Ampliar captura 1">
+                                        <img src="assets/images/agrorinde/01-admin-monitor-desktop.webp" alt="AgroRinde — Monitor en vivo del Panel Administrador con tolvas, total cosechado, rindes y exportación CSV" width="1440" height="900" loading="lazy" decoding="async">
                                     </button>
                                 </div>
-                                <div class="carousel-slide" role="group" aria-roledescription="slide" aria-label="2 de 6" data-slide-index="1">
-                                    <button type="button" class="carousel-zoom-btn" data-zoom-index="1" aria-label="Ampliar captura 2">
-                                        <img src="assets/images/agrorinde/02-monitoreo-tolvas.webp" alt="AgroRinde — Monitoreo en vivo de tolvas, camiones, bolsones y descargas" width="390" height="584" loading="lazy" decoding="async">
+                                <div class="carousel-slide" role="group" aria-roledescription="slide" aria-label="2 de 10" data-slide-index="1">
+                                    <button type="button" class="carousel-zoom-btn carousel-zoom-btn--desktop" data-zoom-index="1" data-device="desktop" aria-label="Ampliar captura 2">
+                                        <img src="assets/images/agrorinde/02-admin-evolucion-desktop.webp" alt="AgroRinde — Dashboard de evolución histórica por lote con filtros por año y promedio ponderado" width="1440" height="900" loading="lazy" decoding="async">
                                     </button>
                                 </div>
-                                <div class="carousel-slide" role="group" aria-roledescription="slide" aria-label="3 de 6" data-slide-index="2">
-                                    <button type="button" class="carousel-zoom-btn" data-zoom-index="2" aria-label="Ampliar captura 3">
-                                        <img src="assets/images/agrorinde/03-seleccion-perfil.webp" alt="AgroRinde — Selección de perfil de tractoristas y panel de administración" width="406" height="685" loading="lazy" decoding="async">
+                                <div class="carousel-slide" role="group" aria-roledescription="slide" aria-label="3 de 10" data-slide-index="2">
+                                    <button type="button" class="carousel-zoom-btn carousel-zoom-btn--desktop" data-zoom-index="2" data-device="desktop" aria-label="Ampliar captura 3">
+                                        <img src="assets/images/agrorinde/03-admin-cultivos-desktop.webp" alt="AgroRinde — Tabla comparativa de rindes por cultivo y gráficos de participación en toneladas" width="1440" height="900" loading="lazy" decoding="async">
                                     </button>
                                 </div>
-                                <div class="carousel-slide" role="group" aria-roledescription="slide" aria-label="4 de 6" data-slide-index="3">
-                                    <button type="button" class="carousel-zoom-btn" data-zoom-index="3" aria-label="Ampliar captura 4">
-                                        <img src="assets/images/agrorinde/04-acceso-pin.webp" alt="AgroRinde — Acceso rápido con PIN numérico de 4 dígitos para operarios" width="382" height="690" loading="lazy" decoding="async">
+                                <div class="carousel-slide" role="group" aria-roledescription="slide" aria-label="4 de 10" data-slide-index="3">
+                                    <button type="button" class="carousel-zoom-btn carousel-zoom-btn--desktop" data-zoom-index="3" data-device="desktop" aria-label="Ampliar captura 4">
+                                        <img src="assets/images/agrorinde/04-admin-descargas-desktop.webp" alt="AgroRinde — Auditoría de descargas sincronizadas en Firestore con opciones para corregir o anular" width="1440" height="900" loading="lazy" decoding="async">
                                     </button>
                                 </div>
-                                <div class="carousel-slide" role="group" aria-roledescription="slide" aria-label="5 de 6" data-slide-index="4">
-                                    <button type="button" class="carousel-zoom-btn" data-zoom-index="4" aria-label="Ampliar captura 5">
-                                        <img src="assets/images/agrorinde/05-app-cabina.webp" alt="AgroRinde — App de cabina con lote activo, descarga a camión o bolsón y patentes" width="390" height="526" loading="lazy" decoding="async">
+                                <div class="carousel-slide" role="group" aria-roledescription="slide" aria-label="5 de 10" data-slide-index="4">
+                                    <button type="button" class="carousel-zoom-btn carousel-zoom-btn--desktop" data-zoom-index="4" data-device="desktop" aria-label="Ampliar captura 5">
+                                        <img src="assets/images/agrorinde/05-admin-lotes-desktop.webp" alt="AgroRinde — Gestión de lotes físicos, hectáreas y campañas de cosecha activas y cerradas" width="1440" height="900" loading="lazy" decoding="async">
                                     </button>
                                 </div>
-                                <div class="carousel-slide" role="group" aria-roledescription="slide" aria-label="6 de 6" data-slide-index="5">
-                                    <button type="button" class="carousel-zoom-btn" data-zoom-index="5" aria-label="Ampliar captura 6">
-                                        <img src="assets/images/agrorinde/06-carga-kilos.webp" alt="AgroRinde — Teclado táctil para carga rápida de kilogramos descargados" width="390" height="698" loading="lazy" decoding="async">
+                                <div class="carousel-slide" role="group" aria-roledescription="slide" aria-label="6 de 10" data-slide-index="5">
+                                    <button type="button" class="carousel-zoom-btn carousel-zoom-btn--mobile" data-zoom-index="5" data-device="mobile" aria-label="Ampliar captura 6">
+                                        <img src="assets/images/agrorinde/06-login-mobile.webp" alt="AgroRinde — Selección de perfil móvil para tractoristas y administrador con caché offline en Firestore" width="780" height="1688" loading="lazy" decoding="async">
+                                    </button>
+                                </div>
+                                <div class="carousel-slide" role="group" aria-roledescription="slide" aria-label="7 de 10" data-slide-index="6">
+                                    <button type="button" class="carousel-zoom-btn carousel-zoom-btn--mobile" data-zoom-index="6" data-device="mobile" aria-label="Ampliar captura 7">
+                                        <img src="assets/images/agrorinde/07-cabina-camion-mobile.webp" alt="AgroRinde — App de cabina móvil para descarga a camión, patentes registradas y teclado táctil" width="780" height="1688" loading="lazy" decoding="async">
+                                    </button>
+                                </div>
+                                <div class="carousel-slide" role="group" aria-roledescription="slide" aria-label="8 de 10" data-slide-index="7">
+                                    <button type="button" class="carousel-zoom-btn carousel-zoom-btn--mobile" data-zoom-index="7" data-device="mobile" aria-label="Ampliar captura 8">
+                                        <img src="assets/images/agrorinde/08-cabina-bolson-mobile.webp" alt="AgroRinde — App de cabina móvil para apertura, carga y cierre de bolsones en lote" width="780" height="1688" loading="lazy" decoding="async">
+                                    </button>
+                                </div>
+                                <div class="carousel-slide" role="group" aria-roledescription="slide" aria-label="9 de 10" data-slide-index="8">
+                                    <button type="button" class="carousel-zoom-btn carousel-zoom-btn--mobile" data-zoom-index="8" data-device="mobile" aria-label="Ampliar captura 9">
+                                        <img src="assets/images/agrorinde/09-cabina-historial-mobile.webp" alt="AgroRinde — Historial de descargas de tolva con reapertura de viajes de camión cerrados" width="780" height="1688" loading="lazy" decoding="async">
+                                    </button>
+                                </div>
+                                <div class="carousel-slide" role="group" aria-roledescription="slide" aria-label="10 de 10" data-slide-index="9">
+                                    <button type="button" class="carousel-zoom-btn carousel-zoom-btn--desktop" data-zoom-index="9" data-device="desktop" aria-label="Ampliar captura 10">
+                                        <img src="assets/images/agrorinde/10-admin-dashboard-completo.webp" alt="AgroRinde — Vista completa del dashboard comparativo entre lotes, campañas y cultivos exportable a CSV" width="1425" height="2182" loading="lazy" decoding="async">
                                     </button>
                                 </div>
                             </div>
                             <div class="carousel-footer">
-                                <p class="carousel-caption" id="agrorinde-caption" data-i18n="agro_slide_1">Panel Administrador — Total cosechado, rindes y exportación CSV</p>
-                                <span class="carousel-counter" id="agrorinde-counter" aria-hidden="true">1 / 6</span>
+                                <p class="carousel-caption" id="agrorinde-caption" data-i18n="agro_slide_1">Panel Administrador — Monitor en vivo de tolvas, total cosechado, rindes y exportación CSV</p>
+                                <div class="carousel-footer-meta">
+                                    <span class="carousel-device-pill" id="agrorinde-device">Escritorio</span>
+                                    <span class="carousel-counter" id="agrorinde-counter" aria-hidden="true">1 / 10</span>
+                                </div>
                             </div>
                             <p class="visually-hidden" id="agrorinde-status" role="status" aria-live="polite"></p>
                             <nav class="carousel-markers" id="agrorinde-markers" aria-label="Elegir captura"></nav>
@@ -397,7 +423,7 @@
                 <article class="project-card glass-card reveal">
                     <div class="project-info">
                         <div class="project-header">
-                            <img src="assets/images/abshine-logo.png" alt="Logo de ABShine" class="project-logo" width="80" height="72" loading="lazy" decoding="async">
+                            <img src="assets/images/abshine-logo.png" id="abshine-logo" alt="Logo de ABShine" class="project-logo" width="80" height="72" loading="lazy" decoding="async">
                             <h3>ABShine</h3>
                         </div>
                         <p data-i18n="project1_desc">Tienda online (e-commerce) para la venta de productos de limpieza y estética vehicular. Incluye catálogo organizado por categorías, carrito de compras interactivo, registro e inicio de sesión de usuarios, historial de pedidos y panel de administración.</p>
@@ -508,7 +534,7 @@
             <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Cerrar vista ampliada">✕</button>
             <div class="lightbox-stage">
                 <button type="button" class="lightbox-nav" id="lightbox-prev" aria-label="Captura anterior">‹</button>
-                <img id="lightbox-img" src="assets/images/agrorinde/01-panel-admin.webp" alt="">
+                <img id="lightbox-img" src="assets/images/agrorinde/01-admin-monitor-desktop.webp" alt="">
                 <button type="button" class="lightbox-nav" id="lightbox-next" aria-label="Captura siguiente">›</button>
             </div>
             <div class="lightbox-meta">
